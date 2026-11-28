@@ -1,0 +1,154 @@
+<!-- alessandropiccione.net — Contatti
+     Incolla in un blocco "HTML personalizzato". Richiede ip-global.css e ip-global.js caricati sul sito. -->
+<div class="ip">
+<!-- ===================== NAVBAR ===================== -->
+<header class="ip-nav">
+  <div class="ip-wrap ip-nav__in">
+    <a class="ip-logo" href="/" aria-label="Alessandro Piccione — Home">
+      <span class="ip-logo__mark">:IP</span>
+      <span class="ip-logo__name">Alessandro<br>Piccione.net</span>
+    </a>
+    <button class="ip-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="ip-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="ip-menu" id="ip-menu">
+      <li><a href="/real-estate/">Real Estate</a></li>
+      <li><a href="/hotellerie/">Hotellerie</a></li>
+      <li><a href="/chi-sono/">Chi Sono &amp; Metodo</a></li>
+      <li><a class="ip-btn" href="/contatti/" aria-current="page">Contatti</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HERO ===================== -->
+<section class="ip-pagehero">
+  <span class="ip-pagehero__mark" aria-hidden="true">:IP</span>
+  <div class="ip-wrap" style="position:relative">
+    <span class="ip-eyebrow">Contatti</span>
+    <h1>Hai un immobile da valorizzare o una stagione <span class="ip-accent">da preparare?</span></h1>
+    <p class="ip-lead">Scegli il canale più comodo. Rispondo personalmente, senza filtri e senza call center.</p>
+  </div>
+</section>
+
+<!-- ===================== CANALI + FORM ===================== -->
+<section class="ip-section">
+  <div class="ip-wrap ip-contact">
+
+    <!-- COLONNA SINISTRA — CANALI DIRETTI -->
+    <div data-ip-reveal>
+      <span class="ip-eyebrow">Canali diretti</span>
+      <!-- Sostituisci 39XXXXXXXXXX con il tuo numero WhatsApp Business (prefisso 39, senza + e spazi) -->
+      <a class="ip-btn ip-btn--xl ip-btn--wa" href="https://wa.me/39XXXXXXXXXX?text=Ciao%20Alessandro%2C%20ti%20scrivo%20dal%20sito." target="_blank" rel="noopener">
+        <span style="display:flex;align-items:center;gap:14px">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2.5C7.2 2.5 2.5 7 2.5 12.6c0 2 .6 3.8 1.6 5.4L2.8 23.2l5.3-1.3c1.5.8 3.2 1.2 4.9 1.2 5.8 0 10.5-4.5 10.5-10.1S18.8 2.5 13 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.2 8.6c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.2 0 .5-.1.7l-.6.7c-.1.2-.1.4 0 .6.7 1.2 1.7 2.1 2.9 2.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.5 0 .5-.2 1.3-.8 1.7-.6.4-1.6.6-3.4-.2-2.1-.9-3.8-2.8-4.5-4.2-.6-1.2-.5-2.4-.4-3.1Z" fill="currentColor"/></svg>
+          Scrivimi su WhatsApp
+        </span>
+        <span class="ip-arrow">→</span>
+      </a>
+
+      <div style="margin-top:36px">
+        <div class="ip-channel">
+          <div class="ip-channel__label">Email diretta</div>
+          <div class="ip-channel__value"><a href="mailto:info@alessandropiccione.net">info@alessandropiccione.net</a></div>
+        </div>
+        <div class="ip-channel">
+          <div class="ip-channel__label">Area operativa</div>
+          <div class="ip-channel__value">Salento / Puglia</div>
+          <p class="ip-small" style="margin:6px 0 0">Disponibile ovunque su progetto.</p>
+        </div>
+        <div class="ip-channel">
+          <div class="ip-channel__label">Cosa succede dopo</div>
+          <p class="ip-small" style="margin:6px 0 0;font-size:15px;color:var(--ip-grey)">Ti ricontatto per una chiamata di 20 minuti: capiamo obiettivi, tempi e budget. Se non sono la persona giusta, te lo dico subito.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLONNA DESTRA — FORM QUALIFICATO
+         data-email = indirizzo che riceve la richiesta
+         data-whatsapp = numero per il bottone "Invia su WhatsApp" -->
+    <form class="ip-form" id="ip-contact-form" data-email="info@alessandropiccione.net" data-whatsapp="39XXXXXXXXXX" novalidate data-ip-reveal>
+      <h2>Raccontami il progetto</h2>
+      <p class="ip-small" style="margin:0">Bastano poche righe. I campi con * sono obbligatori.</p>
+      <div class="ip-form__grid">
+        <div class="ip-field">
+          <label for="ip-nome">Nome e Cognome *</label>
+          <input id="ip-nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+        <div class="ip-field">
+          <label for="ip-azienda">Agenzia / Struttura / Azienda *</label>
+          <input id="ip-azienda" name="azienda" type="text" autocomplete="organization" required>
+        </div>
+        <div class="ip-field">
+          <label for="ip-ambito">Ambito di interesse *</label>
+          <select id="ip-ambito" name="ambito" required>
+            <option value="" selected disabled>Seleziona…</option>
+            <option>Real Estate</option>
+            <option>Hotellerie &amp; Esperienze</option>
+            <option>Consulenza Strategica</option>
+          </select>
+        </div>
+        <div class="ip-field">
+          <label for="ip-tel">Telefono / WhatsApp *</label>
+          <input id="ip-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required>
+        </div>
+        <div class="ip-field ip-field--full">
+          <label for="ip-msg">Messaggio breve</label>
+          <textarea id="ip-msg" name="messaggio" placeholder="Es. villa con piscina a 2 km dal mare, vorrei metterla online entro fine mese."></textarea>
+        </div>
+        <div class="ip-field ip-field--full">
+          <label class="ip-consent" for="ip-privacy" style="letter-spacing:0;text-transform:none;font-weight:500;font-size:13px">
+            <input id="ip-privacy" name="privacy" type="checkbox" required>
+            <span>Ho letto la <a href="/privacy-policy/" style="text-decoration:underline">Privacy Policy</a> e acconsento al trattamento dei dati per essere ricontattato. *</span>
+          </label>
+        </div>
+      </div>
+      <div class="ip-btns" style="margin-top:28px">
+        <button class="ip-btn" type="submit">Invia la richiesta <span class="ip-arrow">→</span></button>
+        <button class="ip-btn ip-btn--ghost" type="button" data-ip-wa>Invia su WhatsApp</button>
+      </div>
+      <p class="ip-form__note">Il bottone "Invia la richiesta" apre la tua email con il messaggio già compilato.</p>
+      <div class="ip-form__ok" role="status">Perfetto: completa l'invio dalla tua app di posta o da WhatsApp. Ti rispondo personalmente.</div>
+    </form>
+
+  </div>
+</section>
+
+</main>
+<!-- ===================== FOOTER ===================== -->
+<footer class="ip-footer">
+  <div class="ip-wrap">
+    <div class="ip-footer__grid">
+      <div>
+        <a class="ip-logo" href="/" aria-label="Alessandro Piccione — Home">
+          <span class="ip-logo__mark">:IP</span>
+          <span class="ip-logo__name" style="display:block">Alessandro<br>Piccione.net</span>
+        </a>
+        <p class="ip-footer__claim">Trasformo realtà invisibili in brand riconoscibili.</p>
+      </div>
+      <div>
+        <h4>Pagine</h4>
+        <ul>
+          <li><a href="/real-estate/">Real Estate</a></li>
+          <li><a href="/hotellerie/">Hotellerie &amp; Esperienze</a></li>
+          <li><a href="/chi-sono/">Chi Sono &amp; Metodo</a></li>
+          <li><a href="/contatti/">Contatti</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href="mailto:info@alessandropiccione.net">info@alessandropiccione.net</a></li>
+          <li><a href="https://wa.me/39XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp Business</a></li>
+          <li>Salento / Puglia — ovunque su progetto</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ip-footer__bottom">
+      <span>© <span data-ip-year>2026</span> Alessandro Piccione · P.IVA [inserire]</span>
+      <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/cookie-policy/">Cookie Policy</a></span>
+    </div>
+  </div>
+</footer>
+
+</div>
