@@ -83,6 +83,12 @@
     c.querySelectorAll('.ip-draw').forEach(function (el) { el.style.removeProperty('--len'); el.style.animationDelay = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); });
     c.querySelectorAll('[class=""]').forEach(function (el) { el.removeAttribute('class'); });
     c.classList.remove('ip-noanim');
+    // nell'anteprima il modulo è finto e i link puntano ai file: nel codice tornano quelli per WordPress
+    c.querySelectorAll('[data-ip-shortcode]').forEach(function (el) { el.replaceWith(document.createTextNode(el.getAttribute('data-ip-shortcode'))); });
+    c.querySelectorAll('a[href]').forEach(function (a) {
+      var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/' };
+      var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);
+    });
     return c;
   };
   var save = function () { try { localStorage.setItem(KEY, clean().innerHTML); } catch (e) {} };

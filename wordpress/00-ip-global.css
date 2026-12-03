@@ -363,3 +363,39 @@
   .ip .ip-hero__mark{opacity:.6}
   .ip .ip-ghost{display:none}
 }
+
+/* ---------- SCRIVIMI: modulo Contact Form 7 ---------- */
+.ip .ip-contact__side .ip-list{margin-top:8px}
+.ip .ip-form--cf7 .wpcf7{margin-top:8px}
+.ip .ip-form--cf7 .wpcf7-form p{margin:0}
+.ip .ip-form--cf7 .wpcf7-form br{display:none}
+.ip .ip-form--cf7 .wpcf7-form-control-wrap{display:block}
+.ip .ip-label{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ip-grey)}
+.ip .ip-label em{font-style:normal;letter-spacing:.06em;text-transform:none;font-weight:500;color:var(--ip-muted)}
+/* scelte a "bottoni" (radio e checkbox) */
+.ip .ip-chips-in{display:flex;flex-wrap:wrap;gap:10px}
+.ip .ip-chips-in .wpcf7-list-item{margin:0}
+.ip .ip-chips-in label{display:block;cursor:pointer}
+.ip .ip-chips-in input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.ip .ip-chips-in .wpcf7-list-item-label{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid rgba(235,235,235,.35);border-radius:var(--ip-radius);font-size:14px;font-weight:600;color:var(--ip-grey);transition:background .2s,border-color .2s,color .2s}
+.ip .ip-chips-in label:hover .wpcf7-list-item-label{border-color:var(--ip-orange);color:var(--ip-ivory)}
+.ip .ip-chips-in input:checked+.wpcf7-list-item-label{background:var(--ip-orange);border-color:var(--ip-orange);color:var(--ip-black)}
+.ip .ip-chips-in input:focus-visible+.wpcf7-list-item-label{outline:2px solid var(--ip-orange);outline-offset:3px}
+/* privacy */
+.ip .ip-form--cf7 .ip-consent .wpcf7-list-item{margin:0}
+.ip .ip-form--cf7 .ip-consent label{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--ip-grey);letter-spacing:0;text-transform:none;font-weight:500}
+.ip .ip-form--cf7 .ip-consent input{width:18px;height:18px;margin-top:2px;padding:0;accent-color:var(--ip-orange);flex:none;appearance:auto;-webkit-appearance:checkbox}
+.ip .ip-form--cf7 .ip-consent a{text-decoration:underline}
+/* invio */
+.ip .ip-form__send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.ip .ip-form__send .wpcf7-spinner{margin:0;background-color:var(--ip-orange)}
+.ip input.ip-btn{width:auto;font-family:var(--ip-font-body)}
+/* errori e conferma */
+.ip .wpcf7-not-valid-tip{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--ip-orange)}
+.ip .ip-field .wpcf7-not-valid{border-color:var(--ip-orange)}
+.ip .wpcf7 form .wpcf7-response-output{margin:22px 0 0;padding:14px 16px;border:0;border-left:3px solid var(--ip-orange);background:var(--ip-black);color:var(--ip-ivory);font-size:15px}
+.ip .wpcf7 form.sent .wpcf7-response-output{border-left-color:var(--ip-orange)}
+@media (max-width:560px){.ip .ip-form__send .ip-btn{width:100%}}
+@media (max-width:1024px){.ip .ip-form--cf7{order:-1}}
+.ip .ip-chips-in label,.ip .ip-chips-in .wpcf7-list-item-label{letter-spacing:0;text-transform:none}
+.ip .wpcf7 form.init .wpcf7-response-output,.ip .wpcf7-response-output:empty{display:none}

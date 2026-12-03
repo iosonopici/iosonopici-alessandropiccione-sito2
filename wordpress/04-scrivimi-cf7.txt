@@ -1,0 +1,86 @@
+=====================================================================
+CONTACT FORM 7 — MODULO "SCRIVIMI"
+In WordPress: Contatto → Aggiungi nuovo → titolo "Scrivimi".
+Incolla ogni parte nella sua scheda, poi Salva e copia lo shortcode
+(es. [contact-form-7 id="abc1234" title="Scrivimi"]) nel file
+04-scrivimi.html, al posto di quello di esempio.
+=====================================================================
+
+
+---------------------------------------------------------------------
+1) SCHEDA "MODULO"  (incolla tutto, da <div a </div>)
+---------------------------------------------------------------------
+<div class="ip-form__grid">
+<div class="ip-field ip-field--full"><span class="ip-label">Chi sei *</span>[radio tipo use_label_element class:ip-chips-in "Hotel, masseria o B&B" "Agenzia immobiliare" "Associazione sportiva" "Associazione culturale" "Altro"]</div>
+<div class="ip-field"><label for="ip-nome">Nome *</label>[text* nome id:ip-nome autocomplete:name placeholder "Come ti chiami"]</div>
+<div class="ip-field"><label for="ip-realta">La tua realtà</label>[text realta id:ip-realta autocomplete:organization placeholder "Come si chiama"]</div>
+<div class="ip-field ip-field--full"><span class="ip-label">Cosa ti serve * <em>(anche più di una)</em></span>[checkbox* servizi use_label_element class:ip-chips-in "Video con il drone" "Virtual tour" "Social" "Esperienze per gli ospiti" "Sito" "Non lo so ancora"]</div>
+<div class="ip-field ip-field--full"><span class="ip-label">Per quando *</span>[radio quando use_label_element class:ip-chips-in "Il prima possibile" "Entro un mese" "Prima dell'estate" "Sto valutando"]</div>
+<div class="ip-field ip-field--full"><label for="ip-msg">Due righe su cosa hai in mente</label>[textarea messaggio id:ip-msg placeholder "Es. villa con piscina a 2 km dal mare, vorrei metterla online entro fine mese."]</div>
+<div class="ip-field"><label for="ip-email">Email *</label>[email* email id:ip-email autocomplete:email placeholder "nome@esempio.it"]</div>
+<div class="ip-field"><label for="ip-tel">Telefono o WhatsApp</label>[tel telefono id:ip-tel autocomplete:tel placeholder "Se preferisci una chiamata"]</div>
+<div class="ip-field ip-field--full ip-consent">[acceptance privacy] Ho letto la <a href="/privacy-policy/">Privacy Policy</a> e acconsento al trattamento dei dati per essere ricontattato. *[/acceptance]</div>
+</div>
+<div class="ip-form__send">[submit class:ip-btn "Invia"]<span class="ip-small">Ti rispondo io, di persona.</span></div>
+
+
+---------------------------------------------------------------------
+2) SCHEDA "MAIL"  (la mail che ricevi tu)
+---------------------------------------------------------------------
+A:          iosonopici@gmail.com
+Da:         [_site_title] <wordpress@alessandropiccione.net>
+Oggetto:    Dal sito: [tipo] — [nome]
+Intestazioni aggiuntive:
+Reply-To: [nome] <[email]>
+
+Corpo del messaggio:
+Nuova richiesta dal sito.
+
+Chi è:        [tipo]
+Nome:         [nome]
+Realtà:       [realta]
+Cosa serve:   [servizi]
+Per quando:   [quando]
+Email:        [email]
+Telefono:     [telefono]
+
+Messaggio:
+[messaggio]
+
+--
+Inviato da [_url] il [_date] alle [_time]
+
+Nota: "Da" deve restare un indirizzo @alessandropiccione.net, altrimenti
+le mail finiscono in spam. Per rispondere basta premere "Rispondi":
+grazie a Reply-To la risposta va a chi ti ha scritto.
+
+
+---------------------------------------------------------------------
+3) SCHEDA "MAIL" → spunta "Usa Mail (2)"  (risposta automatica a chi scrive)
+---------------------------------------------------------------------
+A:          [email]
+Da:         Alessandro Piccione <wordpress@alessandropiccione.net>
+Oggetto:    Ricevuto, [nome]
+Intestazioni aggiuntive:
+Reply-To: Alessandro Piccione <iosonopici@gmail.com>
+
+Corpo del messaggio:
+Ciao [nome],
+
+ho ricevuto la tua richiesta. La leggo io, non un sistema automatico,
+e ti rispondo di persona. Se non rispondo subito, c'è onda.
+
+Nel frattempo, se vuoi aggiungere qualcosa, rispondi a questa mail.
+
+Alessandro "Pici" Piccione
+alessandropiccione.net
+
+
+---------------------------------------------------------------------
+4) SCHEDA "MESSAGGI"  (cambia solo questi due, il resto lascialo com'è)
+---------------------------------------------------------------------
+Messaggio inviato correttamente:
+Ricevuto. Ti ho mandato una mail di conferma: ti rispondo io, di persona.
+
+Ci sono campi da sistemare:
+Manca qualcosa: controlla i campi segnati in arancio.
