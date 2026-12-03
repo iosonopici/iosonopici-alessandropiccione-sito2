@@ -435,8 +435,8 @@
   <div class="ip-wrap" style="width:100%">
     <div class="ip-hero__content">
       <span class="ip-eyebrow">Alessandro “Pici” Piccione · Nardò, Salento</span>
-      <h1>Racconto il Salento <span class="ip-accent">di chi accoglie.</span></h1>
-      <p class="ip-lead">Hotel e masserie, case in vendita, squadre e associazioni. Li faccio vedere come meritano: dall'alto con il drone, da dentro con il virtual tour, ogni giorno sui social. Senza noia.</p>
+      <h1>Racconto il Salento<br><span class="ip-accent">di chi accoglie.</span></h1>
+      <p class="ip-lead">Hotel e masserie, case in vendita, squadre e associazioni.<br>Li faccio vedere come meritano: dall'alto con il drone, da dentro con il virtual tour, ogni giorno sui social. Senza noia.</p>
       <div class="ip-btns">
         <a class="ip-btn" href="/scrivimi/">Scrivimi <span class="ip-arrow">→</span></a>
         <a class="ip-btn ip-btn--ghost" href="#lavori">Guarda dall'alto <span class="ip-arrow">↓</span></a>
@@ -586,9 +586,9 @@
     </div>
     <div class="ip-story" data-ip-reveal>
       <span class="ip-eyebrow">Chi sono</span>
-      <p>Sono Alessandro, per tutti Pici. Vivo e lavoro a Nardò.</p>
+      <p>Sono Alessandro, per tutti Pici. Vivo e lavoro a Nardò o in giro con il mio van.</p>
       <p>Dieci anni nei villaggi turistici mi hanno insegnato cosa cerca chi arriva e cosa si porta a casa chi riparte. Oggi uso quello sguardo per raccontare il Salento di chi accoglie: hotel, case, sport e cultura.</p>
-      <p>Libero, lento, naturale. Il mare come riferimento.</p>
+      <p>Il ritmo del mare come riferimento.</p>
       <p style="margin-top:32px"><a class="ip-link" href="/chi-sono/">Chi sono →</a></p>
     </div>
   </div>
@@ -600,7 +600,7 @@
   <div class="ip-wrap" style="position:relative">
     <span class="ip-eyebrow">Prossimo passo</span>
     <h2>Raccontami cosa ti serve.</h2>
-    <p>Due minuti di modulo: chi sei, cosa ti serve, per quando. Ti rispondo io, non un sistema automatico. Se non rispondo subito, c'è onda.</p>
+    <p>Due minuti di modulo: chi sei, cosa ti serve, per quando.<br>Ti rispondo io, non un sistema automatico.<br>Se non rispondo subito, c'è onda.</p>
     <a class="ip-btn ip-btn--dark" href="/scrivimi/">Scrivimi <span class="ip-arrow">→</span></a>
   </div>
 </section>
@@ -629,15 +629,15 @@
       <div>
         <h4>Dove trovarmi</h4>
         <ul>
-          <li><a href="mailto:info@alessandropiccione.net">info@alessandropiccione.net</a></li>
+          <li><a href="mailto:iosonopici@gmail.com">iosonopici@gmail.com</a></li>
           <li><a href="#INSTAGRAM" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="#LINKEDIN" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li>Nardò, Salento — ovunque su progetto</li>
+          <li>Nardò, Salento — ovunque!</li>
         </ul>
       </div>
     </div>
     <div class="ip-footer__bottom">
-      <span>© <span data-ip-year>2026</span> Alessandro Piccione · P.IVA [inserire]</span>
+      <span>© <span data-ip-year>2026</span> Alessandro Piccione · P.IVA 05454590752</span>
       <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/cookie-policy/">Cookie Policy</a></span>
     </div>
   </div>
@@ -817,7 +817,10 @@
   'use strict';
   var root = document.querySelector('.ip');
   if (!root) return;
-  var KEY = 'ip-anteprima:' + location.pathname + ':' + (document.title || '');
+  // la bozza è legata a questa versione: se Claude pubblica una versione nuova, la vecchia bozza non la copre
+  var h = 0, src = root.innerHTML;
+  for (var i = 0; i < src.length; i++) { h = (h * 31 + src.charCodeAt(i)) | 0; }
+  var KEY = 'ip-anteprima:' + (document.title || '') + ':' + h;
   var EDIT_SEL = 'h1,h2,h3,p,li strong,li span:not(.ip-list__n),.ip-eyebrow,.ip-card__num,.ip-card__cta,' +
     '.ip-btn,.ip-link,.ip-item__title,.ip-item__tag,.ip-manifesto__line,.ip-marquee__track span,' +
     '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b';
@@ -867,7 +870,7 @@
     bar.querySelector('[data-a="edit"]').textContent = on ? 'Fine modifica' : 'Modifica';
     root.querySelectorAll(EDIT_SEL).forEach(function (el) {
       // modifica solo l'elemento più interno, per non rompere la struttura
-      if (on && !el.querySelector(EDIT_SEL)) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-ipx', ''); el.spellcheck = true; }
+      if (on && !el.querySelector(EDIT_SEL)) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-ipx', ''); }
       if (!on) { el.removeAttribute('contenteditable'); el.removeAttribute('data-ipx'); }
     });
     if (on) {
@@ -878,6 +881,7 @@
 
   var clean = function () {
     var c = root.cloneNode(true);
+    c.querySelectorAll('[spellcheck]').forEach(function (el) { el.removeAttribute('spellcheck'); });
     c.querySelectorAll('[contenteditable],[data-ipx]').forEach(function (el) { el.removeAttribute('contenteditable'); el.removeAttribute('data-ipx'); el.removeAttribute('spellcheck'); });
     c.querySelectorAll('[data-ip-px],.ip-layer').forEach(function (el) { el.style.transform = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); });
     c.querySelectorAll('.is-in').forEach(function (el) { el.classList.remove('is-in'); });
@@ -890,6 +894,10 @@
   var save = function () { try { localStorage.setItem(KEY, clean().innerHTML); } catch (e) {} };
 
   root.addEventListener('input', function () { save(); });
+  // Invio va a capo con <br> (WordPress non accetta <div> dentro i paragrafi)
+  root.addEventListener('keydown', function (e) {
+    if (editing && e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+  });
   // in modifica i link non portano altrove
   root.addEventListener('click', function (e) { if (editing && e.target.closest('a')) e.preventDefault(); }, true);
   // incolla solo testo semplice

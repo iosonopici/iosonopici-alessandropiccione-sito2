@@ -11,7 +11,10 @@
   'use strict';
   var root = document.querySelector('.ip');
   if (!root) return;
-  var KEY = 'ip-anteprima:' + location.pathname + ':' + (document.title || '');
+  // la bozza è legata a questa versione: se Claude pubblica una versione nuova, la vecchia bozza non la copre
+  var h = 0, src = root.innerHTML;
+  for (var i = 0; i < src.length; i++) { h = (h * 31 + src.charCodeAt(i)) | 0; }
+  var KEY = 'ip-anteprima:' + (document.title || '') + ':' + h;
   var EDIT_SEL = 'h1,h2,h3,p,li strong,li span:not(.ip-list__n),.ip-eyebrow,.ip-card__num,.ip-card__cta,' +
     '.ip-btn,.ip-link,.ip-item__title,.ip-item__tag,.ip-manifesto__line,.ip-marquee__track span,' +
     '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b';
@@ -61,7 +64,7 @@
     bar.querySelector('[data-a="edit"]').textContent = on ? 'Fine modifica' : 'Modifica';
     root.querySelectorAll(EDIT_SEL).forEach(function (el) {
       // modifica solo l'elemento più interno, per non rompere la struttura
-      if (on && !el.querySelector(EDIT_SEL)) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-ipx', ''); el.spellcheck = true; }
+      if (on && !el.querySelector(EDIT_SEL)) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-ipx', ''); }
       if (!on) { el.removeAttribute('contenteditable'); el.removeAttribute('data-ipx'); }
     });
     if (on) {
@@ -72,6 +75,7 @@
 
   var clean = function () {
     var c = root.cloneNode(true);
+    c.querySelectorAll('[spellcheck]').forEach(function (el) { el.removeAttribute('spellcheck'); });
     c.querySelectorAll('[contenteditable],[data-ipx]').forEach(function (el) { el.removeAttribute('contenteditable'); el.removeAttribute('data-ipx'); el.removeAttribute('spellcheck'); });
     c.querySelectorAll('[data-ip-px],.ip-layer').forEach(function (el) { el.style.transform = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); });
     c.querySelectorAll('.is-in').forEach(function (el) { el.classList.remove('is-in'); });
@@ -84,6 +88,10 @@
   var save = function () { try { localStorage.setItem(KEY, clean().innerHTML); } catch (e) {} };
 
   root.addEventListener('input', function () { save(); });
+  // Invio va a capo con <br> (WordPress non accetta <div> dentro i paragrafi)
+  root.addEventListener('keydown', function (e) {
+    if (editing && e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+  });
   // in modifica i link non portano altrove
   root.addEventListener('click', function (e) { if (editing && e.target.closest('a')) e.preventDefault(); }, true);
   // incolla solo testo semplice
