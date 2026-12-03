@@ -406,3 +406,20 @@
 .ip .ip-marquee--static .ip-marquee__track span::after{margin-left:28px}
 .ip .ip-marquee--static .ip-marquee__track span:last-child::after{content:none}
 @media (max-width:560px){.ip .ip-marquee--static .ip-marquee__track{gap:4px 18px}.ip .ip-marquee--static .ip-marquee__track span::after{content:none}}
+.ip .ip-band{height:14px;background:var(--ip-orange)}
+
+/* ---------- COSA FACCIO ---------- */
+.ip .ip-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.ip .ip-jump a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid var(--ip-grey);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.ip .ip-jump a b{font-family:var(--ip-font-head);font-weight:400;font-size:18px;letter-spacing:0;color:var(--ip-orange);transition:color .2s}
+.ip .ip-jump a:hover{background:var(--ip-orange);border-color:var(--ip-orange);color:var(--ip-black)}
+.ip .ip-jump a:hover b{color:var(--ip-black)}
+.ip .ip-world{scroll-margin-top:90px}
+.ip .ip-world__word{position:absolute;right:-1vw;top:clamp(30px,5vw,70px);font-family:var(--ip-font-head);font-size:clamp(110px,19vw,300px);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,107,0,.22);pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+.ip .ip-world .ip-problem{margin:clamp(40px,5vw,72px) 0}
+.ip .ip-world__cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);padding:clamp(24px,3vw,36px);border:1px solid var(--ip-line);background:var(--ip-black-2)}
+.ip .ip-world__cta p{margin:0;max-width:560px;font-size:clamp(17px,1.4vw,19px);color:var(--ip-grey)}
+.ip .ip-world__cta p strong{color:var(--ip-ivory)}
+.ip .ip-package ul.ip-list{border-top:0}
+@media (max-width:860px){.ip .ip-world__word{font-size:clamp(80px,24vw,160px);opacity:.7}.ip .ip-package{grid-template-columns:1fr}.ip .ip-world__cta .ip-btn{width:100%}}
+@media (max-width:560px){.ip .ip-pillar{min-height:0}.ip .ip-pillar h3{margin-top:4px}.ip .ip-package .ip-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}}

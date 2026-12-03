@@ -411,6 +411,23 @@
 .ip .ip-marquee--static .ip-marquee__track span::after{margin-left:28px}
 .ip .ip-marquee--static .ip-marquee__track span:last-child::after{content:none}
 @media (max-width:560px){.ip .ip-marquee--static .ip-marquee__track{gap:4px 18px}.ip .ip-marquee--static .ip-marquee__track span::after{content:none}}
+.ip .ip-band{height:14px;background:var(--ip-orange)}
+
+/* ---------- COSA FACCIO ---------- */
+.ip .ip-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.ip .ip-jump a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid var(--ip-grey);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.ip .ip-jump a b{font-family:var(--ip-font-head);font-weight:400;font-size:18px;letter-spacing:0;color:var(--ip-orange);transition:color .2s}
+.ip .ip-jump a:hover{background:var(--ip-orange);border-color:var(--ip-orange);color:var(--ip-black)}
+.ip .ip-jump a:hover b{color:var(--ip-black)}
+.ip .ip-world{scroll-margin-top:90px}
+.ip .ip-world__word{position:absolute;right:-1vw;top:clamp(30px,5vw,70px);font-family:var(--ip-font-head);font-size:clamp(110px,19vw,300px);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,107,0,.22);pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+.ip .ip-world .ip-problem{margin:clamp(40px,5vw,72px) 0}
+.ip .ip-world__cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);padding:clamp(24px,3vw,36px);border:1px solid var(--ip-line);background:var(--ip-black-2)}
+.ip .ip-world__cta p{margin:0;max-width:560px;font-size:clamp(17px,1.4vw,19px);color:var(--ip-grey)}
+.ip .ip-world__cta p strong{color:var(--ip-ivory)}
+.ip .ip-package ul.ip-list{border-top:0}
+@media (max-width:860px){.ip .ip-world__word{font-size:clamp(80px,24vw,160px);opacity:.7}.ip .ip-package{grid-template-columns:1fr}.ip .ip-world__cta .ip-btn{width:100%}}
+@media (max-width:560px){.ip .ip-pillar{min-height:0}.ip .ip-pillar h3{margin-top:4px}.ip .ip-package .ip-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}}
 </style></head>
 <body>
 <!-- alessandropiccione.net — HOME (v2, dicembre 2026)
@@ -429,7 +446,7 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="ip-menu" id="ip-menu">
-      <li><a href="/cosa-faccio/">Cosa faccio</a></li>
+      <li><a href="cosa-faccio.html">Cosa faccio</a></li>
       <li><a href="/chi-sono/">Chi sono</a></li>
       <li><a class="ip-btn" href="scrivimi.html">Scrivimi</a></li>
     </ul>
@@ -488,12 +505,8 @@
   </div>
 </section>
 
-<!-- ===================== FASCIA PAROLE (ferma) ===================== -->
-<div class="ip-marquee ip-marquee--static">
-  <div class="ip-marquee__track">
-    <span>Dall'alto</span><span>Entra pure</span><span>Prima e dopo</span><span>Ospiti</span><span>Casa</span><span>Senza noia</span>
-  </div>
-</div>
+<!-- ===================== FASCIA ARANCIONE (senza testo) ===================== -->
+<div class="ip-band" aria-hidden="true"></div>
 
 <!-- ===================== PER CHI LAVORO ===================== -->
 <section class="ip-section">
@@ -507,7 +520,7 @@
       <p class="ip-lead">Cambiano gli strumenti, non il metodo: prima capisco dove vuoi arrivare, poi decido cosa inquadrare.</p>
     </div>
     <div class="ip-grid-3">
-      <a class="ip-card" href="/cosa-faccio/#hotellerie" data-ip-reveal>
+      <a class="ip-card" href="cosa-faccio.html#hotellerie" data-ip-reveal>
         <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><circle cx="36" cy="28" r="11"/><path d="M36 8 V12 M36 44 V48 M16 28 H20 M52 28 H56 M22 14 l3 3 M47 39 l3 3 M50 14 l-3 3 M25 39 l-3 3"/><path d="M6 56 C14 50 22 50 30 56 C38 62 46 62 54 56 C58 53 62 52 66 53"/><path d="M6 64 C14 58 22 58 30 64 C38 70 46 70 54 64"/></g></svg>
         <div>
           <span class="ip-card__num">01 — Hotel, masserie, B&amp;B</span>
@@ -516,7 +529,7 @@
         </div>
         <span class="ip-card__cta">Drone, tour, esperienze <span>→</span></span>
       </a>
-      <a class="ip-card" href="/cosa-faccio/#immobiliare" data-ip-reveal>
+      <a class="ip-card" href="cosa-faccio.html#immobiliare" data-ip-reveal>
         <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><path d="M8 36 L36 12 L64 36"/><path d="M16 30 V62 H56 V30"/><path d="M30 62 V46 H42 V62"/></g></svg>
         <div>
           <span class="ip-card__num">02 — Agenzie immobiliari</span>
@@ -525,7 +538,7 @@
         </div>
         <span class="ip-card__cta">Drone e virtual tour <span>→</span></span>
       </a>
-      <a class="ip-card" href="/cosa-faccio/#sport-cultura" data-ip-reveal>
+      <a class="ip-card" href="cosa-faccio.html#sport-cultura" data-ip-reveal>
         <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><circle cx="36" cy="36" r="26"/><path d="M10 36 H62 M36 10 C26 20 26 52 36 62 M36 10 C46 20 46 52 36 62"/></g></svg>
         <div>
           <span class="ip-card__num">03 — Associazioni sportive e culturali</span>
@@ -549,7 +562,7 @@
   <div class="ip-wrap">
     <div class="ip-manifesto__foot">
       <p class="ip-lead" style="margin:0">Salvo i feed dalla noia. Con storie vere, girate qui.</p>
-      <a class="ip-link" href="/cosa-faccio/">Cosa faccio →</a>
+      <a class="ip-link" href="cosa-faccio.html">Cosa faccio →</a>
     </div>
   </div>
 </section>
@@ -661,7 +674,7 @@
       <div>
         <h4>Pagine</h4>
         <ul>
-          <li><a href="/cosa-faccio/">Cosa faccio</a></li>
+          <li><a href="cosa-faccio.html">Cosa faccio</a></li>
           <li><a href="/chi-sono/">Chi sono</a></li>
           <li><a href="scrivimi.html">Scrivimi</a></li>
           <li><a href="#SUBSTACK" target="_blank" rel="noopener">Sestante – Diario di Bordo</a></li>
@@ -935,6 +948,7 @@
     c.querySelectorAll('a[href]').forEach(function (a) {
       var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/' };
       var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);
+      else if (h.indexOf('cosa-faccio.html') === 0) a.setAttribute('href', '/cosa-faccio/' + h.slice(16));
     });
     return c;
   };

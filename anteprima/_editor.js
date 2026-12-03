@@ -88,6 +88,7 @@
     c.querySelectorAll('a[href]').forEach(function (a) {
       var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/' };
       var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);
+      else if (h.indexOf('cosa-faccio.html') === 0) a.setAttribute('href', '/cosa-faccio/' + h.slice(16));
     });
     return c;
   };

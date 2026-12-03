@@ -11,6 +11,7 @@ js = (wp / '00-ip-global.js').read_text()
 editor = (repo / 'anteprima' / '_editor.js').read_text()
 PAGES = {  # blocco WordPress -> (file anteprima, titolo)
     '01-homepage.html': ('index.html', 'Alessandro Piccione — Racconto il Salento di chi accoglie'),
+    '02-cosa-faccio.html': ('cosa-faccio.html', 'Cosa faccio — Alessandro Piccione'),
     '04-scrivimi.html': ('scrivimi.html', 'Scrivimi — Alessandro Piccione'),
 }
 CF7 = {'04-scrivimi.html': '04-scrivimi-cf7.txt'}  # pagine con un modulo Contact Form 7
@@ -24,7 +25,7 @@ for src, (dst, title) in PAGES.items():
                       lambda m: '<div data-ip-shortcode="' + m.group(0).replace('"', '&quot;') + '">' + mock + '</div>', body)
         extra = '<script>' + _cf7mock.MOCK_JS + '</script>'
     # nell'anteprima i link interni puntano alle altre anteprime
-    for a, b in (('href="/scrivimi/"', 'href="scrivimi.html"'), ('href="/"', 'href="index.html"')):
+    for a, b in (('href="/scrivimi/"', 'href="scrivimi.html"'), ('href="/cosa-faccio/', 'href="cosa-faccio.html'), ('href="/"', 'href="index.html"')):
         body = body.replace(a, b)
     html = f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
