@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chi Sono & Metodo | Alessandro Piccione</title><meta name="description" content="Consulente di comunicazione e visual strategist in Salento. Metodo, storia e i 4 pilastri del lavoro.">
+<title>Chi sono — Alessandro Piccione</title>
+<meta name="description" content="Video con il drone, virtual tour, social ed esperienze per hotel, masserie, agenzie immobiliari e associazioni sportive e culturali in Salento.">
 <style>html,body{margin:0;background:#111111}</style>
 <style>/* =========================================================
    ALESSANDROPICCIONE.NET — DESIGN SYSTEM GLOBALE
@@ -326,10 +327,125 @@
 }
 @media (max-width:860px){.ip .ip-hero__fx{opacity:.5}}
 .ip .ip-split h2{font-size:clamp(36px,4.6vw,68px);overflow-wrap:anywhere}
+
+/* =========================================================
+   V2 — DICEMBRE 2026: parallasse allo scroll, 3 card, manifesto
+   ========================================================= */
+/* elementi che si muovono allo scroll (gestiti da [data-ip-px] nel JS) */
+.ip [data-ip-px]{will-change:transform}
+.ip .ip-section,.ip .ip-hero,.ip .ip-cta{overflow:hidden}
+
+/* hero v2: onde + mirino drone + :IP gigante */
+.ip .ip-hero__mark{position:absolute;right:-4vw;top:50%;margin-top:-.42em;font-family:var(--ip-font-head);font-size:clamp(260px,46vw,720px);line-height:.84;color:transparent;-webkit-text-stroke:1.5px rgba(255,107,0,.22);pointer-events:none;user-select:none;z-index:0}
+.ip .ip-wave{animation:ip-wave 7s ease-in-out infinite alternate}
+.ip .ip-wave--2{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes ip-wave{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.ip .ip-spin{transform-box:fill-box;transform-origin:center;animation:ip-spin 40s linear infinite}
+@keyframes ip-spin{to{transform:rotate(360deg)}}
+
+/* griglia a tre card */
+.ip .ip-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ip .ip-grid-3 .ip-card{min-height:clamp(380px,40vw,500px)}
+.ip .ip-grid-3 .ip-card h3{font-size:clamp(32px,3.2vw,48px)}
+
+/* manifesto: righe che scorrono in direzioni opposte */
+.ip .ip-manifesto{padding:clamp(90px,12vw,180px) 0;border-top:1px solid var(--ip-line);border-bottom:1px solid var(--ip-line)}
+.ip .ip-manifesto__line{display:block;white-space:nowrap;font-family:var(--ip-font-head);text-transform:uppercase;font-size:clamp(38px,11vw,170px);line-height:1.14;letter-spacing:.005em}
+.ip .ip-manifesto__line--r{text-align:right}
+.ip .ip-manifesto__line--o{color:transparent;-webkit-text-stroke:1.5px var(--ip-orange)}
+.ip .ip-manifesto__foot{margin-top:clamp(36px,5vw,64px);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+
+/* numeri decorativi che galleggiano accanto ai titoli */
+.ip .ip-ghost{position:absolute;right:var(--ip-pad-x);top:clamp(40px,6vw,90px);font-family:var(--ip-font-head);font-size:clamp(120px,18vw,280px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(235,235,235,.10);pointer-events:none;user-select:none;z-index:0}
+.ip .ip-section>.ip-wrap{position:relative;z-index:1}
+
+/* segnaposto "in arrivo" per video e tour */
+.ip .ip-embed__ph b{font-family:var(--ip-font-head);font-weight:400;font-size:22px;letter-spacing:.04em;color:var(--ip-ivory)}
+
+@media (max-width:860px){
+  .ip .ip-grid-3{grid-template-columns:1fr}
+  .ip .ip-grid-3 .ip-card{min-height:0;gap:36px}
+  .ip .ip-hero__mark{opacity:.6}
+  .ip .ip-ghost{display:none}
+}
+
+/* ---------- SCRIVIMI: modulo Contact Form 7 ---------- */
+.ip .ip-contact__side .ip-list{margin-top:8px}
+.ip .ip-form--cf7 .wpcf7{margin-top:8px}
+.ip .ip-form--cf7 .wpcf7-form p{margin:0}
+.ip .ip-form--cf7 .wpcf7-form br{display:none}
+.ip .ip-form--cf7 .wpcf7-form-control-wrap{display:block}
+.ip .ip-label{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ip-grey)}
+.ip .ip-label em{font-style:normal;letter-spacing:.06em;text-transform:none;font-weight:500;color:var(--ip-muted)}
+/* scelte a "bottoni" (radio e checkbox) */
+.ip .ip-chips-in{display:flex;flex-wrap:wrap;gap:10px}
+.ip .ip-chips-in .wpcf7-list-item{margin:0}
+.ip .ip-chips-in label{display:block;cursor:pointer}
+.ip .ip-chips-in input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.ip .ip-chips-in .wpcf7-list-item-label{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid rgba(235,235,235,.35);border-radius:var(--ip-radius);font-size:14px;font-weight:600;color:var(--ip-grey);transition:background .2s,border-color .2s,color .2s}
+.ip .ip-chips-in label:hover .wpcf7-list-item-label{border-color:var(--ip-orange);color:var(--ip-ivory)}
+.ip .ip-chips-in input:checked+.wpcf7-list-item-label{background:var(--ip-orange);border-color:var(--ip-orange);color:var(--ip-black)}
+.ip .ip-chips-in input:focus-visible+.wpcf7-list-item-label{outline:2px solid var(--ip-orange);outline-offset:3px}
+/* privacy */
+.ip .ip-form--cf7 .ip-consent .wpcf7-list-item{margin:0}
+.ip .ip-form--cf7 .ip-consent label{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--ip-grey);letter-spacing:0;text-transform:none;font-weight:500}
+.ip .ip-form--cf7 .ip-consent input{width:18px;height:18px;margin-top:2px;padding:0;accent-color:var(--ip-orange);flex:none;appearance:auto;-webkit-appearance:checkbox}
+.ip .ip-form--cf7 .ip-consent a{text-decoration:underline}
+/* invio */
+.ip .ip-form__send{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.ip .ip-form__send .wpcf7-spinner{margin:0;background-color:var(--ip-orange)}
+.ip input.ip-btn{width:auto;font-family:var(--ip-font-body)}
+/* errori e conferma */
+.ip .wpcf7-not-valid-tip{display:block;margin-top:6px;font-size:13px;font-weight:600;color:var(--ip-orange)}
+.ip .ip-field .wpcf7-not-valid{border-color:var(--ip-orange)}
+.ip .wpcf7 form .wpcf7-response-output{margin:22px 0 0;padding:14px 16px;border:0;border-left:3px solid var(--ip-orange);background:var(--ip-black);color:var(--ip-ivory);font-size:15px}
+.ip .wpcf7 form.sent .wpcf7-response-output{border-left-color:var(--ip-orange)}
+@media (max-width:560px){.ip .ip-form__send .ip-btn{width:100%}}
+@media (max-width:1024px){.ip .ip-form--cf7{order:-1}}
+.ip .ip-chips-in label,.ip .ip-chips-in .wpcf7-list-item-label{letter-spacing:0;text-transform:none}
+.ip .wpcf7 form.init .wpcf7-response-output,.ip .wpcf7-response-output:empty{display:none}
+
+/* fascia arancione ferma (niente scorrimento) */
+.ip .ip-marquee--static{white-space:normal;padding:18px var(--ip-pad-x)}
+.ip .ip-marquee--static .ip-marquee__track{animation:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-size:clamp(22px,2.6vw,40px);width:100%}
+.ip .ip-marquee--static .ip-marquee__track span::after{margin-left:28px}
+.ip .ip-marquee--static .ip-marquee__track span:last-child::after{content:none}
+@media (max-width:560px){.ip .ip-marquee--static .ip-marquee__track{gap:4px 18px}.ip .ip-marquee--static .ip-marquee__track span::after{content:none}}
+.ip .ip-band{height:14px;background:var(--ip-orange)}
+
+/* ---------- COSA FACCIO ---------- */
+.ip .ip-jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.ip .ip-jump a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid var(--ip-grey);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.ip .ip-jump a b{font-family:var(--ip-font-head);font-weight:400;font-size:18px;letter-spacing:0;color:var(--ip-orange);transition:color .2s}
+.ip .ip-jump a:hover{background:var(--ip-orange);border-color:var(--ip-orange);color:var(--ip-black)}
+.ip .ip-jump a:hover b{color:var(--ip-black)}
+.ip .ip-world{scroll-margin-top:90px}
+.ip .ip-world__word{position:absolute;right:-1vw;top:clamp(30px,5vw,70px);font-family:var(--ip-font-head);font-size:clamp(110px,19vw,300px);line-height:.8;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,107,0,.22);pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+.ip .ip-world .ip-problem{margin:clamp(40px,5vw,72px) 0}
+.ip .ip-world__cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);padding:clamp(24px,3vw,36px);border:1px solid var(--ip-line);background:var(--ip-black-2)}
+.ip .ip-world__cta p{margin:0;max-width:560px;font-size:clamp(17px,1.4vw,19px);color:var(--ip-grey)}
+.ip .ip-world__cta p strong{color:var(--ip-ivory)}
+.ip .ip-package ul.ip-list{border-top:0}
+@media (max-width:860px){.ip .ip-world__word{font-size:clamp(80px,24vw,160px);opacity:.7}.ip .ip-package{grid-template-columns:1fr}.ip .ip-world__cta .ip-btn{width:100%}}
+@media (max-width:560px){.ip .ip-pillar{min-height:0}.ip .ip-pillar h3{margin-top:4px}.ip .ip-package .ip-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}}
+
+/* ---------- CHI SONO ---------- */
+.ip .ip-pillars--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip .ip-quote-big{font-family:var(--ip-font-head);text-transform:uppercase;font-size:clamp(40px,6.4vw,104px);line-height:1;margin:0;max-width:18ch}
+.ip .ip-quote-big small{display:block;margin-top:24px;font-family:var(--ip-font-body);font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--ip-orange)}
+.ip .ip-substack{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding:clamp(28px,4vw,56px);border:2px solid var(--ip-orange)}
+/* segnaposto da riempire prima di pubblicare (si vede apposta) */
+.ip .ip-todo{display:block;border:1px dashed var(--ip-orange);padding:12px 14px;color:var(--ip-orange)!important;font-size:15px!important;font-weight:600!important;line-height:1.5!important}
+.ip .ip-todo::before{content:"DA SCRIVERE — ";font-weight:800;letter-spacing:.08em}
+@media (max-width:860px){.ip .ip-pillars--3{grid-template-columns:1fr}.ip .ip-substack{grid-template-columns:1fr}}
 </style></head>
 <body>
+<!-- alessandropiccione.net — CHI SONO (v2, dicembre 2026)
+     Incolla in un blocco "HTML personalizzato". Richiede 00-ip-global.css e 00-ip-global.js.
+     ATTENZIONE: ci sono SEGNAPOSTO (class="ip-todo", bordo arancione tratteggiato) da riscrivere prima di pubblicare. -->
 <div class="ip">
-<!-- ===================== NAVBAR ===================== -->
+
+<!-- ===================== MENU ===================== -->
 <header class="ip-nav">
   <div class="ip-wrap ip-nav__in">
     <a class="ip-logo" href="index.html" aria-label="Alessandro Piccione — Home">
@@ -340,95 +456,104 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="ip-menu" id="ip-menu">
-      <li><a href="real-estate.html">Real Estate</a></li>
-      <li><a href="hotellerie.html">Hotellerie</a></li>
-      <li><a href="chi-sono.html" aria-current="page">Chi Sono &amp; Metodo</a></li>
-      <li><a class="ip-btn" href="contatti.html">Contatti</a></li>
+      <li><a href="cosa-faccio.html">Cosa faccio</a></li>
+      <li><a href="chi-sono.html" aria-current="page">Chi sono</a></li>
+      <li><a class="ip-btn" href="scrivimi.html">Scrivimi</a></li>
     </ul>
   </div>
 </header>
 
 <main>
-<!-- ===================== HERO ===================== -->
+<!-- ===================== TITOLO ===================== -->
 <section class="ip-pagehero">
-  <span class="ip-pagehero__mark" aria-hidden="true">:IP</span>
+  <span class="ip-pagehero__mark" aria-hidden="true" data-ip-px="y:-0.2">:IP</span>
   <div class="ip-wrap" style="position:relative">
-    <span class="ip-eyebrow">Chi sono &amp; Metodo</span>
-    <h1>Non vendo ore di lavoro. Costruisco <span class="ip-accent">direzione e risultati.</span></h1>
+    <span class="ip-eyebrow">Chi sono</span>
+    <h1>Alessandro.<br><span class="ip-accent">Per tutti Pici.</span></h1>
+    <p class="ip-lead">Vivo e lavoro a Nardò o in giro con il mio van. Racconto il Salento di chi accoglie: hotel, case, sport e cultura.</p>
   </div>
 </section>
 
-<!-- ===================== STORIA & VISIONE ===================== -->
+<!-- ===================== STORIA ===================== -->
 <section class="ip-section">
   <div class="ip-wrap ip-split">
-    <!-- Sostituisci src con il tuo ritratto (viene mostrato in bianco e nero) -->
-    <div class="ip-portrait" data-ip-reveal>
-      <img src="https://placehold.co/800x1000/1A1A1A/FF6B00?text=Ritratto" alt="Alessandro Piccione" loading="lazy">
+    <!-- FOTO — sostituisci il contenuto di .ip-portrait con: <img src="URL_FOTO" alt="Alessandro Piccione"> -->
+    <div class="ip-portrait">
+      <div class="ip-embed__ph"><b>La tua foto</b>verticale 4:5</div>
     </div>
     <div class="ip-story" data-ip-reveal>
-      <span class="ip-eyebrow">La mia storia</span>
-      <p>Sono Alessandro Piccione — per molti semplicemente :IP. Consulente di comunicazione e visual strategist, vivo e lavoro in Salento.</p>
-      <p>Il mio percorso nasce nella comunicazione strategica per lo sport e la cultura: eventi, associazioni, realtà del territorio che avevano qualcosa di forte da dire ma nessuno che lo trasformasse in un'immagine chiara. Lì ho imparato una cosa: senza direzione, anche il lavoro migliore resta invisibile.</p>
-      <p>Da quell'esperienza è nata l'evoluzione di oggi: unire produzione visiva avanzata — riprese con drone 4K e Virtual Tour 3D — a una strategia di posizionamento concreta, per chi vende immobili e ospitalità in Salento.</p>
-      <p>IoSonoPici è il mio lato più diretto: dico le cose come stanno, anche quando non è la risposta più comoda. Perché alla fine conta una sola domanda — questo lavoro sta creando un cambiamento reale?</p>
+      <p>Dieci anni nei villaggi turistici mi hanno insegnato cosa cerca chi arriva e cosa si porta a casa chi riparte.</p>
+      <!-- SEGNAPOSTO: riscrivi questi due paragrafi e togli class="ip-todo" -->
+      <p class="ip-todo">Come sei passato dai villaggi a questo lavoro: il momento, la scelta, cosa hai lasciato. Due o tre frasi, un fatto vero.</p>
+      <p class="ip-todo">Cosa ti porti dietro da quegli anni che oggi fa la differenza per chi lavora con te (es. sai stare con gli ospiti, sai cosa li fa tornare).</p>
+      <p>Oggi uso quello sguardo per raccontare chi accoglie: dall'alto con il drone, da dentro con il virtual tour, ogni giorno sui social.</p>
+      <p>Il ritmo del mare come riferimento.</p>
     </div>
   </div>
   <div class="ip-wrap">
     <div class="ip-timeline" data-ip-reveal>
-      <div><b>Sport &amp; cultura</b><span>Comunicazione strategica ed eventi per realtà sportive e culturali del territorio.</span></div>
-      <div><b>Produzione visiva</b><span>Riprese aeree 4K, video e Virtual Tour 3D sul campo.</span></div>
-      <div><b class="ip-accent">Oggi</b><span>Posizionamento e valorizzazione visiva per real estate e hotellerie in Salento.</span></div>
+      <div><b>I villaggi</b><span>Dieci anni a contatto con gli ospiti, stagione dopo stagione.</span></div>
+      <!-- SEGNAPOSTO: la tappa di mezzo (es. un progetto, una formazione, la prima ripresa col drone) -->
+      <div><b>[La svolta]</b><span class="ip-todo">La tappa di mezzo: un progetto, un corso, la prima ripresa con il drone.</span></div>
+      <div><b>Oggi</b><span>Drone, virtual tour, social ed esperienze per chi accoglie in Salento.</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===================== 4 PILASTRI ===================== -->
-<section class="ip-section ip-section--line">
+<!-- ===================== DOMANDA ===================== -->
+<section class="ip-manifesto">
+  <div class="ip-wrap">
+    <p class="ip-quote-big" data-ip-reveal>Ogni volta mi chiedo: <span class="ip-accent">sto creando un cambiamento?</span><small>La domanda con cui scelgo i lavori</small></p>
+  </div>
+</section>
+
+<!-- ===================== COME LA PENSO ===================== -->
+<section class="ip-section">
+  <span class="ip-ghost" aria-hidden="true" data-ip-px="y:0.3">03</span>
   <div class="ip-wrap">
     <div class="ip-head" data-ip-reveal>
       <div>
-        <span class="ip-eyebrow">Il metodo</span>
-        <h2>I 4 pilastri.</h2>
+        <span class="ip-eyebrow">Come la penso</span>
+        <h2>Tre regole.<br><span class="ip-outline">Nessuna eccezione.</span></h2>
       </div>
-      <p class="ip-lead">Quattro impegni che valgono per ogni progetto, dalla villa singola alla stagione intera di una masseria.</p>
     </div>
-    <div class="ip-pillars" data-ip-reveal>
-      <div class="ip-pillar"><span class="ip-pillar__n">01</span><h3>Affidabilità verificata</h3><p>Operatore regolamentato, tempi certi, zero sorprese.</p></div>
-      <div class="ip-pillar"><span class="ip-pillar__n">02</span><h3>Costruzione e controllo</h3><p>Un unico interlocutore dalla strategia alla ripresa sul campo.</p></div>
-      <div class="ip-pillar"><span class="ip-pillar__n">03</span><h3>Serietà e precisione</h3><p>Ogni inquadratura e ogni testo hanno uno scopo commerciale preciso.</p></div>
-      <div class="ip-pillar"><span class="ip-pillar__n">04</span><h3>Assistenza che resta</h3><p>Non consegno file abbandonati a se stessi, ma strumenti pronti per far crescere il business.</p></div>
+    <div class="ip-pillars ip-pillars--3">
+      <div class="ip-pillar" data-ip-reveal><span class="ip-pillar__n">01</span><h3>Lavoro che dura</h3><p>Più delle mode. Un video, un tour, un'identità devono funzionare anche tra tre stagioni.</p></div>
+      <div class="ip-pillar" data-ip-reveal><span class="ip-pillar__n">02</span><h3>Prima il cambiamento</h3><p>Poi la fattura. Se non cambia niente per te, non ha senso che lo faccia io.</p></div>
+      <div class="ip-pillar" data-ip-reveal><span class="ip-pillar__n">03</span><h3>Senza noia</h3><p>Se il tuo brand è noioso, la colpa non è dell'algoritmo. Salvo i feed dalla noia.</p></div>
+    </div>
+    <!-- SEGNAPOSTO: verifica se vuoi dirlo e come (patentino/attestato drone, assicurazione) -->
+    <p class="ip-todo" style="margin-top:32px">Il drone: con che attestato voli e se hai l'assicurazione. Una riga, serve a chi ti affida la sua struttura.</p>
+  </div>
+</section>
+
+<!-- ===================== SESTANTE ===================== -->
+<section class="ip-section ip-section--tight">
+  <div class="ip-wrap">
+    <div class="ip-substack" data-ip-reveal>
+      <div>
+        <span class="ip-eyebrow">Scrivo anche</span>
+        <h2>Sestante –<br><span class="ip-outline">Diario di bordo.</span></h2>
+        <p class="ip-lead" style="margin-top:20px">Storie vere su una vita professionale più libera. Su Substack, quando c'è qualcosa da dire.</p>
+      </div>
+      <!-- SEGNAPOSTO: metti il link del tuo Substack al posto di #SUBSTACK -->
+      <a class="ip-btn" href="#SUBSTACK" target="_blank" rel="noopener">Leggi Sestante <span class="ip-arrow">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- ===================== COME LAVORO ===================== -->
-<section class="ip-section ip-section--line">
-  <div class="ip-wrap ip-split">
-    <div data-ip-reveal>
-      <span class="ip-eyebrow">Come lavoro</span>
-      <h2>Prima la direzione. <span class="ip-accent">Poi il drone.</span></h2>
-    </div>
-    <ul class="ip-list" data-ip-reveal>
-      <li><span class="ip-list__n">01</span><div><strong>Ascolto e analisi</strong><span>Capisco chi sei, chi vuoi raggiungere e cosa ti distingue dalla concorrenza in zona.</span></div></li>
-      <li><span class="ip-list__n">02</span><div><strong>Strategia e posizionamento</strong><span>Definisco cosa mostrare, a chi e con quale messaggio.</span></div></li>
-      <li><span class="ip-list__n">03</span><div><strong>Produzione sul campo</strong><span>Riprese aeree, video e tour realizzati personalmente, con tempi certi.</span></div></li>
-      <li><span class="ip-list__n">04</span><div><strong>Consegna e assistenza</strong><span>Ti consegno strumenti pronti e ti accompagno nel metterli al lavoro.</span></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ===================== CTA ===================== -->
+<!-- ===================== CHIUSURA ===================== -->
 <section class="ip-cta">
-  <span class="ip-cta__mark" aria-hidden="true">:IP</span>
+  <span class="ip-cta__mark" aria-hidden="true" data-ip-px="y:-0.2">:IP</span>
   <div class="ip-wrap" style="position:relative">
-    <span class="ip-eyebrow">Parliamone</span>
-    <h2>Cerchi un fornitore? Ce ne sono tanti. Cerchi una direzione?</h2>
-    <p>Raccontami dove vuoi arrivare. Ti dico con franchezza se posso aiutarti e come.</p>
-    <a class="ip-btn ip-btn--dark" href="contatti.html">Contattami <span class="ip-arrow">→</span></a>
+    <span class="ip-eyebrow">Ora tocca a te</span>
+    <h2>Raccontami chi sei.</h2>
+    <p>La tua struttura, la tua agenzia, la tua associazione. Cosa vuoi che la gente veda.</p>
+    <a class="ip-btn ip-btn--dark" href="scrivimi.html">Scrivimi <span class="ip-arrow">→</span></a>
   </div>
 </section>
-
 </main>
+
 <!-- ===================== FOOTER ===================== -->
 <footer class="ip-footer">
   <div class="ip-wrap">
@@ -438,39 +563,41 @@
           <span class="ip-logo__mark">:IP</span>
           <span class="ip-logo__name" style="display:block">Alessandro<br>Piccione.net</span>
         </a>
-        <p class="ip-footer__claim">Trasformo realtà invisibili in brand riconoscibili.</p>
+        <p class="ip-footer__claim">Salvo i feed dalla noia.</p>
       </div>
       <div>
         <h4>Pagine</h4>
         <ul>
-          <li><a href="real-estate.html">Real Estate</a></li>
-          <li><a href="hotellerie.html">Hotellerie &amp; Esperienze</a></li>
-          <li><a href="chi-sono.html">Chi Sono &amp; Metodo</a></li>
-          <li><a href="contatti.html">Contatti</a></li>
+          <li><a href="cosa-faccio.html">Cosa faccio</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="scrivimi.html">Scrivimi</a></li>
+          <li><a href="#SUBSTACK" target="_blank" rel="noopener">Sestante – Diario di Bordo</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h4>Dove trovarmi</h4>
         <ul>
-          <li><a href="mailto:info@alessandropiccione.net">info@alessandropiccione.net</a></li>
-          <li><a href="https://wa.me/39XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp Business</a></li>
-          <li>Salento / Puglia — ovunque su progetto</li>
+          <li><a href="mailto:iosonopici@gmail.com">iosonopici@gmail.com</a></li>
+          <li><a href="#INSTAGRAM" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#LINKEDIN" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>Nardò, Salento — ovunque!</li>
         </ul>
       </div>
     </div>
     <div class="ip-footer__bottom">
-      <span>© <span data-ip-year>2026</span> Alessandro Piccione · P.IVA [inserire]</span>
+      <span>© <span data-ip-year>2026</span> Alessandro Piccione · P.IVA 05454590752</span>
       <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/cookie-policy/">Cookie Policy</a></span>
     </div>
   </div>
 </footer>
-
 </div>
+
 <script>/* =========================================================
    ALESSANDROPICCIONE.NET — JS GLOBALE (leggero, senza librerie)
    - navbar: stato "scrolled" + menu mobile
    - hero: parallax al movimento del mouse e allo scroll
    - reveal allo scroll
+   - parallasse allo scroll su [data-ip-px] (anche da telefono)
    - form contatti: invio via email (mailto) o WhatsApp
    ========================================================= */
 (function () {
@@ -540,6 +667,39 @@
       }
     }
 
+
+    /* ---------- PARALLASSE ALLO SCROLL ----------
+       Qualsiasi elemento con data-ip-px="y:0.2" o "x:-0.3" si sposta
+       mentre la pagina scorre. Funziona anche su telefono (non serve il mouse).
+       Valori positivi: verso l'alto / verso sinistra. 0.1–0.4 = leggero. */
+    var pxEls = root.querySelectorAll('[data-ip-px]');
+    if (!reduced && pxEls.length) {
+      var items = [];
+      pxEls.forEach(function (el) {
+        var v = (el.getAttribute('data-ip-px') || 'y:0.2').split(':');
+        items.push({ el: el, axis: v[0] === 'x' ? 'x' : 'y', k: parseFloat(v[1]) || 0.2 });
+      });
+      var pxTick = false;
+      var pxUpdate = function () {
+        pxTick = false;
+        var vh = window.innerHeight;
+        var soft = window.innerWidth < 860 ? 0.6 : 1;
+        items.forEach(function (it) {
+          var r = it.el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          var f = it.axis === 'x' && soft < 1 ? 0.4 : soft; // su telefono le righe orizzontali si muovono meno
+          var d = (r.top + r.height / 2 - vh / 2) * it.k * f;
+          it.el.style.transform = it.axis === 'x'
+            ? 'translate3d(' + d.toFixed(1) + 'px,0,0)'
+            : 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+        });
+      };
+      var pxReq = function () { if (!pxTick) { pxTick = true; requestAnimationFrame(pxUpdate); } };
+      window.addEventListener('scroll', pxReq, { passive: true });
+      window.addEventListener('resize', pxReq);
+      pxUpdate();
+    }
+
     /* ---------- REVEAL ---------- */
     var rev = root.querySelectorAll('[data-ip-reveal]');
     if (reduced || !('IntersectionObserver' in window)) {
@@ -592,4 +752,135 @@
   });
 })();
 </script>
+<script>/* =========================================================
+   EDITOR DELL'ANTEPRIMA — solo per le pagine in /anteprima.
+   NON va caricato su WordPress.
+   - "Modifica": clicca su un testo e riscrivilo
+   - le modifiche restano salvate in questo browser
+   - "Copia codice": copia il blocco HTML aggiornato da incollare
+     in WordPress (o da mandare a Claude)
+   - "Ripristina": torna alla versione originale
+   ========================================================= */
+(function () {
+  'use strict';
+  var root = document.querySelector('.ip');
+  if (!root) return;
+  // la bozza è legata a questa versione: se Claude pubblica una versione nuova, la vecchia bozza non la copre
+  var h = 0, src = root.innerHTML;
+  for (var i = 0; i < src.length; i++) { h = (h * 31 + src.charCodeAt(i)) | 0; }
+  var KEY = 'ip-anteprima:' + (document.title || '') + ':' + h;
+  var EDIT_SEL = 'h1,h2,h3,p,li strong,li span:not(.ip-list__n),.ip-eyebrow,.ip-card__num,.ip-card__cta,' +
+    '.ip-btn,.ip-link,.ip-item__title,.ip-item__tag,.ip-manifesto__line,.ip-marquee__track span,' +
+    '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b,.ip-timeline b,.ip-pillar h3,.ip-pillar p,.ip-quote-big small,.ip-jump a,.ip-chips li,.ip-compare li,.ip-level__tag,.ip-channel__value';
+  /* --- ripristina una bozza salvata --- */
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) root.innerHTML = saved;
+  } catch (e) {}
+
+  /* --- barra --- */
+  var css = document.createElement('style');
+  css.textContent =
+    '#ipx{position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 32px);font:600 12px/1 Montserrat,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}' +
+    '#ipx button{min-height:44px;padding:0 14px;border:2px solid #FF6B00;background:#111;color:#F7F7EF;cursor:pointer;font:inherit;letter-spacing:inherit;border-radius:2px}' +
+    '#ipx button.on{background:#FF6B00;color:#111}' +
+    '@media(max-width:560px){#ipx{right:8px;left:8px;bottom:8px;max-width:none;justify-content:stretch;flex-wrap:nowrap;font-size:10px;letter-spacing:.06em}#ipx button{flex:1;padding:0 6px}}' +
+    '#ipx-msg{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:9999;background:#F7F7EF;color:#111;padding:12px 18px;font:600 14px Montserrat,Arial,sans-serif;display:none;max-width:90vw;text-align:center}' +
+    '.ipx-on [data-ipx]{outline:1px dashed rgba(255,107,0,.55);outline-offset:3px;cursor:text}' +
+    '.ipx-on [data-ipx]:focus{outline:2px solid #FF6B00;background:rgba(255,107,0,.08)}' +
+    '.ipx-on .ip-marquee__track{animation-play-state:paused!important}' +
+    '.ipx-on [data-ip-px]{transform:none!important}' +
+    '#ipx-box{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:16px}' +
+    '#ipx-box div{background:#111;border:2px solid #FF6B00;padding:16px;width:min(900px,100%);display:flex;flex-direction:column;gap:12px}' +
+    '#ipx-box textarea{width:100%;height:60vh;background:#1A1A1A;color:#F7F7EF;border:1px solid #444;font:13px/1.4 monospace;padding:10px}' +
+    '#ipx-box p{color:#F7F7EF;font:14px Montserrat,Arial,sans-serif;margin:0}';
+  document.head.appendChild(css);
+
+  var bar = document.createElement('div');
+  bar.id = 'ipx';
+  bar.innerHTML = '<button type="button" data-a="edit">Modifica</button>' +
+    '<button type="button" data-a="copy">Copia codice</button>' +
+    '<button type="button" data-a="reset">Ripristina</button>';
+  document.body.appendChild(bar);
+  var msg = document.createElement('div'); msg.id = 'ipx-msg'; document.body.appendChild(msg);
+  var box = document.createElement('div'); box.id = 'ipx-box';
+  box.innerHTML = '<div><p>Seleziona tutto e copia questo codice (blocco HTML per WordPress).</p><textarea readonly></textarea><button type="button" style="min-height:44px;border:2px solid #FF6B00;background:#FF6B00;color:#111;font:700 12px Montserrat;letter-spacing:.12em;text-transform:uppercase;cursor:pointer">Chiudi</button></div>';
+  document.body.appendChild(box);
+  box.querySelector('button').addEventListener('click', function () { box.style.display = 'none'; });
+
+  var say = function (t) { msg.textContent = t; msg.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(function () { msg.style.display = 'none'; }, 2600); };
+  var editing = false;
+
+  var setEdit = function (on) {
+    editing = on;
+    document.documentElement.classList.toggle('ipx-on', on);
+    bar.querySelector('[data-a="edit"]').classList.toggle('on', on);
+    bar.querySelector('[data-a="edit"]').textContent = on ? 'Fine modifica' : 'Modifica';
+    root.querySelectorAll(EDIT_SEL).forEach(function (el) {
+      // modifica solo l'elemento più interno, per non rompere la struttura
+      if (on && !el.querySelector(EDIT_SEL)) { el.setAttribute('contenteditable', 'true'); el.setAttribute('data-ipx', ''); }
+      if (!on) { el.removeAttribute('contenteditable'); el.removeAttribute('data-ipx'); }
+    });
+    if (on) {
+      root.querySelectorAll('[data-ip-reveal]').forEach(function (el) { el.classList.add('is-in'); });
+      say('Clicca su un testo e riscrivilo. Le modifiche si salvano da sole.');
+    } else save();
+  };
+
+  var clean = function () {
+    var c = root.cloneNode(true);
+    c.querySelectorAll('[spellcheck]').forEach(function (el) { el.removeAttribute('spellcheck'); });
+    c.querySelectorAll('[contenteditable],[data-ipx]').forEach(function (el) { el.removeAttribute('contenteditable'); el.removeAttribute('data-ipx'); el.removeAttribute('spellcheck'); });
+    c.querySelectorAll('[data-ip-px],.ip-layer').forEach(function (el) { el.style.transform = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); });
+    c.querySelectorAll('.is-in').forEach(function (el) { el.classList.remove('is-in'); });
+    c.querySelectorAll('.is-scrolled,.is-open').forEach(function (el) { el.classList.remove('is-scrolled', 'is-open'); });
+    c.querySelectorAll('.ip-draw').forEach(function (el) { el.style.removeProperty('--len'); el.style.animationDelay = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); });
+    c.querySelectorAll('[class=""]').forEach(function (el) { el.removeAttribute('class'); });
+    c.classList.remove('ip-noanim');
+    // nell'anteprima il modulo è finto e i link puntano ai file: nel codice tornano quelli per WordPress
+    c.querySelectorAll('[data-ip-shortcode]').forEach(function (el) { el.replaceWith(document.createTextNode(el.getAttribute('data-ip-shortcode'))); });
+    c.querySelectorAll('a[href]').forEach(function (a) {
+      var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/', 'chi-sono.html': '/chi-sono/' };
+      var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);
+      else if (h.indexOf('cosa-faccio.html') === 0) a.setAttribute('href', '/cosa-faccio/' + h.slice(16));
+    });
+    return c;
+  };
+  var save = function () { try { localStorage.setItem(KEY, clean().innerHTML); } catch (e) {} };
+
+  root.addEventListener('input', function () { save(); });
+  // Invio va a capo con <br> (WordPress non accetta <div> dentro i paragrafi)
+  root.addEventListener('keydown', function (e) {
+    if (editing && e.key === 'Enter') { e.preventDefault(); document.execCommand('insertLineBreak'); }
+  });
+  // in modifica i link non portano altrove
+  root.addEventListener('click', function (e) { if (editing && e.target.closest('a')) e.preventDefault(); }, true);
+  // incolla solo testo semplice
+  root.addEventListener('paste', function (e) {
+    if (!editing) return;
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, t);
+  });
+
+  bar.addEventListener('click', function (e) {
+    var a = e.target.getAttribute('data-a');
+    if (a === 'edit') setEdit(!editing);
+    if (a === 'copy') {
+      if (editing) setEdit(false);
+      var code = clean().outerHTML;
+      var show = function () { box.querySelector('textarea').value = code; box.style.display = 'flex'; box.querySelector('textarea').select(); };
+      try {
+        navigator.clipboard.writeText(code).then(function () { say('Codice copiato. Incollalo nel blocco HTML della pagina.'); }, show);
+      } catch (err) { show(); }
+    }
+    if (a === 'reset') {
+      if (editing) setEdit(false);
+      try { localStorage.removeItem(KEY); } catch (err) {}
+      location.reload();
+    }
+  });
+})();
+</script>
+
 </body></html>

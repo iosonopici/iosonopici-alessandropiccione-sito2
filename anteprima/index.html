@@ -428,6 +428,16 @@
 .ip .ip-package ul.ip-list{border-top:0}
 @media (max-width:860px){.ip .ip-world__word{font-size:clamp(80px,24vw,160px);opacity:.7}.ip .ip-package{grid-template-columns:1fr}.ip .ip-world__cta .ip-btn{width:100%}}
 @media (max-width:560px){.ip .ip-pillar{min-height:0}.ip .ip-pillar h3{margin-top:4px}.ip .ip-package .ip-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}}
+
+/* ---------- CHI SONO ---------- */
+.ip .ip-pillars--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip .ip-quote-big{font-family:var(--ip-font-head);text-transform:uppercase;font-size:clamp(40px,6.4vw,104px);line-height:1;margin:0;max-width:18ch}
+.ip .ip-quote-big small{display:block;margin-top:24px;font-family:var(--ip-font-body);font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--ip-orange)}
+.ip .ip-substack{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding:clamp(28px,4vw,56px);border:2px solid var(--ip-orange)}
+/* segnaposto da riempire prima di pubblicare (si vede apposta) */
+.ip .ip-todo{display:block;border:1px dashed var(--ip-orange);padding:12px 14px;color:var(--ip-orange)!important;font-size:15px!important;font-weight:600!important;line-height:1.5!important}
+.ip .ip-todo::before{content:"DA SCRIVERE — ";font-weight:800;letter-spacing:.08em}
+@media (max-width:860px){.ip .ip-pillars--3{grid-template-columns:1fr}.ip .ip-substack{grid-template-columns:1fr}}
 </style></head>
 <body>
 <!-- alessandropiccione.net — HOME (v2, dicembre 2026)
@@ -447,7 +457,7 @@
     </button>
     <ul class="ip-menu" id="ip-menu">
       <li><a href="cosa-faccio.html">Cosa faccio</a></li>
-      <li><a href="/chi-sono/">Chi sono</a></li>
+      <li><a href="chi-sono.html">Chi sono</a></li>
       <li><a class="ip-btn" href="scrivimi.html">Scrivimi</a></li>
     </ul>
   </div>
@@ -643,7 +653,7 @@
       <p>Sono Alessandro, per tutti Pici. Vivo e lavoro a Nardò o in giro con il mio van.</p>
       <p>Dieci anni nei villaggi turistici mi hanno insegnato cosa cerca chi arriva e cosa si porta a casa chi riparte. Oggi uso quello sguardo per raccontare il Salento di chi accoglie: hotel, case, sport e cultura.</p>
       <p>Il ritmo del mare come riferimento.</p>
-      <p style="margin-top:32px"><a class="ip-link" href="/chi-sono/">Chi sono →</a></p>
+      <p style="margin-top:32px"><a class="ip-link" href="chi-sono.html">Chi sono →</a></p>
     </div>
   </div>
 </section>
@@ -675,7 +685,7 @@
         <h4>Pagine</h4>
         <ul>
           <li><a href="cosa-faccio.html">Cosa faccio</a></li>
-          <li><a href="/chi-sono/">Chi sono</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
           <li><a href="scrivimi.html">Scrivimi</a></li>
           <li><a href="#SUBSTACK" target="_blank" rel="noopener">Sestante – Diario di Bordo</a></li>
         </ul>
@@ -877,7 +887,7 @@
   var KEY = 'ip-anteprima:' + (document.title || '') + ':' + h;
   var EDIT_SEL = 'h1,h2,h3,p,li strong,li span:not(.ip-list__n),.ip-eyebrow,.ip-card__num,.ip-card__cta,' +
     '.ip-btn,.ip-link,.ip-item__title,.ip-item__tag,.ip-manifesto__line,.ip-marquee__track span,' +
-    '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b';
+    '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b,.ip-timeline b,.ip-pillar h3,.ip-pillar p,.ip-quote-big small,.ip-jump a,.ip-chips li,.ip-compare li,.ip-level__tag,.ip-channel__value';
   /* --- ripristina una bozza salvata --- */
   try {
     var saved = localStorage.getItem(KEY);
@@ -946,7 +956,7 @@
     // nell'anteprima il modulo è finto e i link puntano ai file: nel codice tornano quelli per WordPress
     c.querySelectorAll('[data-ip-shortcode]').forEach(function (el) { el.replaceWith(document.createTextNode(el.getAttribute('data-ip-shortcode'))); });
     c.querySelectorAll('a[href]').forEach(function (a) {
-      var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/' };
+      var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/', 'chi-sono.html': '/chi-sono/' };
       var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);
       else if (h.indexOf('cosa-faccio.html') === 0) a.setAttribute('href', '/cosa-faccio/' + h.slice(16));
     });

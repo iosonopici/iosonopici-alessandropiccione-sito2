@@ -423,3 +423,13 @@
 .ip .ip-package ul.ip-list{border-top:0}
 @media (max-width:860px){.ip .ip-world__word{font-size:clamp(80px,24vw,160px);opacity:.7}.ip .ip-package{grid-template-columns:1fr}.ip .ip-world__cta .ip-btn{width:100%}}
 @media (max-width:560px){.ip .ip-pillar{min-height:0}.ip .ip-pillar h3{margin-top:4px}.ip .ip-package .ip-list li{grid-template-columns:40px minmax(0,1fr);gap:12px}}
+
+/* ---------- CHI SONO ---------- */
+.ip .ip-pillars--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ip .ip-quote-big{font-family:var(--ip-font-head);text-transform:uppercase;font-size:clamp(40px,6.4vw,104px);line-height:1;margin:0;max-width:18ch}
+.ip .ip-quote-big small{display:block;margin-top:24px;font-family:var(--ip-font-body);font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--ip-orange)}
+.ip .ip-substack{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;padding:clamp(28px,4vw,56px);border:2px solid var(--ip-orange)}
+/* segnaposto da riempire prima di pubblicare (si vede apposta) */
+.ip .ip-todo{display:block;border:1px dashed var(--ip-orange);padding:12px 14px;color:var(--ip-orange)!important;font-size:15px!important;font-weight:600!important;line-height:1.5!important}
+.ip .ip-todo::before{content:"DA SCRIVERE — ";font-weight:800;letter-spacing:.08em}
+@media (max-width:860px){.ip .ip-pillars--3{grid-template-columns:1fr}.ip .ip-substack{grid-template-columns:1fr}}

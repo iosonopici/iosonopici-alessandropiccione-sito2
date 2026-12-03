@@ -17,7 +17,7 @@
   var KEY = 'ip-anteprima:' + (document.title || '') + ':' + h;
   var EDIT_SEL = 'h1,h2,h3,p,li strong,li span:not(.ip-list__n),.ip-eyebrow,.ip-card__num,.ip-card__cta,' +
     '.ip-btn,.ip-link,.ip-item__title,.ip-item__tag,.ip-manifesto__line,.ip-marquee__track span,' +
-    '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b';
+    '.ip-footer li,.ip-footer__claim,.ip-menu a,.ip-embed__ph b,.ip-timeline b,.ip-pillar h3,.ip-pillar p,.ip-quote-big small,.ip-jump a,.ip-chips li,.ip-compare li,.ip-level__tag,.ip-channel__value';
   /* --- ripristina una bozza salvata --- */
   try {
     var saved = localStorage.getItem(KEY);
@@ -86,7 +86,7 @@
     // nell'anteprima il modulo è finto e i link puntano ai file: nel codice tornano quelli per WordPress
     c.querySelectorAll('[data-ip-shortcode]').forEach(function (el) { el.replaceWith(document.createTextNode(el.getAttribute('data-ip-shortcode'))); });
     c.querySelectorAll('a[href]').forEach(function (a) {
-      var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/' };
+      var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/', 'chi-sono.html': '/chi-sono/' };
       var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);
       else if (h.indexOf('cosa-faccio.html') === 0) a.setAttribute('href', '/cosa-faccio/' + h.slice(16));
     });
