@@ -322,3 +322,44 @@
 }
 @media (max-width:860px){.ip .ip-hero__fx{opacity:.5}}
 .ip .ip-split h2{font-size:clamp(36px,4.6vw,68px);overflow-wrap:anywhere}
+
+/* =========================================================
+   V2 — DICEMBRE 2026: parallasse allo scroll, 3 card, manifesto
+   ========================================================= */
+/* elementi che si muovono allo scroll (gestiti da [data-ip-px] nel JS) */
+.ip [data-ip-px]{will-change:transform}
+.ip .ip-section,.ip .ip-hero,.ip .ip-cta{overflow:hidden}
+
+/* hero v2: onde + mirino drone + :IP gigante */
+.ip .ip-hero__mark{position:absolute;right:-4vw;top:50%;margin-top:-.42em;font-family:var(--ip-font-head);font-size:clamp(260px,46vw,720px);line-height:.84;color:transparent;-webkit-text-stroke:1.5px rgba(255,107,0,.22);pointer-events:none;user-select:none;z-index:0}
+.ip .ip-wave{animation:ip-wave 7s ease-in-out infinite alternate}
+.ip .ip-wave--2{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes ip-wave{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.ip .ip-spin{transform-box:fill-box;transform-origin:center;animation:ip-spin 40s linear infinite}
+@keyframes ip-spin{to{transform:rotate(360deg)}}
+
+/* griglia a tre card */
+.ip .ip-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ip .ip-grid-3 .ip-card{min-height:clamp(380px,40vw,500px)}
+.ip .ip-grid-3 .ip-card h3{font-size:clamp(32px,3.2vw,48px)}
+
+/* manifesto: righe che scorrono in direzioni opposte */
+.ip .ip-manifesto{padding:clamp(90px,12vw,180px) 0;border-top:1px solid var(--ip-line);border-bottom:1px solid var(--ip-line)}
+.ip .ip-manifesto__line{display:block;white-space:nowrap;font-family:var(--ip-font-head);text-transform:uppercase;font-size:clamp(38px,11vw,170px);line-height:1.14;letter-spacing:.005em}
+.ip .ip-manifesto__line--r{text-align:right}
+.ip .ip-manifesto__line--o{color:transparent;-webkit-text-stroke:1.5px var(--ip-orange)}
+.ip .ip-manifesto__foot{margin-top:clamp(36px,5vw,64px);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end}
+
+/* numeri decorativi che galleggiano accanto ai titoli */
+.ip .ip-ghost{position:absolute;right:var(--ip-pad-x);top:clamp(40px,6vw,90px);font-family:var(--ip-font-head);font-size:clamp(120px,18vw,280px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(235,235,235,.10);pointer-events:none;user-select:none;z-index:0}
+.ip .ip-section>.ip-wrap{position:relative;z-index:1}
+
+/* segnaposto "in arrivo" per video e tour */
+.ip .ip-embed__ph b{font-family:var(--ip-font-head);font-weight:400;font-size:22px;letter-spacing:.04em;color:var(--ip-ivory)}
+
+@media (max-width:860px){
+  .ip .ip-grid-3{grid-template-columns:1fr}
+  .ip .ip-grid-3 .ip-card{min-height:0;gap:36px}
+  .ip .ip-hero__mark{opacity:.6}
+  .ip .ip-ghost{display:none}
+}

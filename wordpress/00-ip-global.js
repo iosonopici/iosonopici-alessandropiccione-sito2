@@ -3,6 +3,7 @@
    - navbar: stato "scrolled" + menu mobile
    - hero: parallax al movimento del mouse e allo scroll
    - reveal allo scroll
+   - parallasse allo scroll su [data-ip-px] (anche da telefono)
    - form contatti: invio via email (mailto) o WhatsApp
    ========================================================= */
 (function () {
@@ -70,6 +71,39 @@
           if (Math.abs(mx - cx) > 0.001 || Math.abs(my - cy) > 0.001) request();
         };
       }
+    }
+
+
+    /* ---------- PARALLASSE ALLO SCROLL ----------
+       Qualsiasi elemento con data-ip-px="y:0.2" o "x:-0.3" si sposta
+       mentre la pagina scorre. Funziona anche su telefono (non serve il mouse).
+       Valori positivi: verso l'alto / verso sinistra. 0.1–0.4 = leggero. */
+    var pxEls = root.querySelectorAll('[data-ip-px]');
+    if (!reduced && pxEls.length) {
+      var items = [];
+      pxEls.forEach(function (el) {
+        var v = (el.getAttribute('data-ip-px') || 'y:0.2').split(':');
+        items.push({ el: el, axis: v[0] === 'x' ? 'x' : 'y', k: parseFloat(v[1]) || 0.2 });
+      });
+      var pxTick = false;
+      var pxUpdate = function () {
+        pxTick = false;
+        var vh = window.innerHeight;
+        var soft = window.innerWidth < 860 ? 0.6 : 1;
+        items.forEach(function (it) {
+          var r = it.el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          var f = it.axis === 'x' && soft < 1 ? 0.4 : soft; // su telefono le righe orizzontali si muovono meno
+          var d = (r.top + r.height / 2 - vh / 2) * it.k * f;
+          it.el.style.transform = it.axis === 'x'
+            ? 'translate3d(' + d.toFixed(1) + 'px,0,0)'
+            : 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+        });
+      };
+      var pxReq = function () { if (!pxTick) { pxTick = true; requestAnimationFrame(pxUpdate); } };
+      window.addEventListener('scroll', pxReq, { passive: true });
+      window.addEventListener('resize', pxReq);
+      pxUpdate();
     }
 
     /* ---------- REVEAL ---------- */

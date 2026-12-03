@@ -1,7 +1,9 @@
-<!-- alessandropiccione.net — Alessandro Piccione — Consulenza visiva e strategia in Salento
-     Incolla in un blocco "HTML personalizzato". Richiede ip-global.css e ip-global.js caricati sul sito. -->
+<!-- alessandropiccione.net — HOME (v2, dicembre 2026)
+     Incolla in un blocco "HTML personalizzato". Richiede 00-ip-global.css e 00-ip-global.js caricati sul sito.
+     Menu: Cosa faccio · Chi sono · Scrivimi (bottone). -->
 <div class="ip">
-<!-- ===================== NAVBAR ===================== -->
+
+<!-- ===================== MENU ===================== -->
 <header class="ip-nav">
   <div class="ip-wrap ip-nav__in">
     <a class="ip-logo" href="/" aria-label="Alessandro Piccione — Home">
@@ -12,210 +14,226 @@
       <span></span><span></span><span></span>
     </button>
     <ul class="ip-menu" id="ip-menu">
-      <li><a href="/real-estate/">Real Estate</a></li>
-      <li><a href="/hotellerie/">Hotellerie</a></li>
-      <li><a href="/chi-sono/">Chi Sono &amp; Metodo</a></li>
-      <li><a class="ip-btn" href="/contatti/">Contatti</a></li>
+      <li><a href="/cosa-faccio/">Cosa faccio</a></li>
+      <li><a href="/chi-sono/">Chi sono</a></li>
+      <li><a class="ip-btn" href="/scrivimi/">Scrivimi</a></li>
     </ul>
   </div>
 </header>
 
 <main>
-<!-- ===================== HERO + PARALLAX ===================== -->
+<!-- ===================== HERO ===================== -->
 <section class="ip-hero">
+  <span class="ip-hero__mark" aria-hidden="true" data-ip-px="y:-0.25">:IP</span>
   <div class="ip-hero__fx" aria-hidden="true">
-    <!-- Livello 1 — linee di fondo (lento) -->
+    <!-- livello lontano: il mare -->
     <div class="ip-layer" data-depth="0.15">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <g class="ip-stroke" stroke-width="1" opacity=".22">
-          <path d="M-40 760 L1480 180"/>
-          <path d="M-40 840 L1480 300" stroke-dasharray="2 10"/>
-          <circle cx="1180" cy="430" r="380"/>
-          <circle cx="1180" cy="430" r="260" stroke-dasharray="3 9"/>
-          <path d="M920 -20 V920" stroke-dasharray="1 14"/>
-          <path d="M-20 120 H1460" stroke-dasharray="1 14"/>
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+        <g class="ip-stroke" stroke-width="1.2" opacity=".35">
+          <path class="ip-wave" d="M-100 820 C 100 780 300 860 500 820 S 900 780 1100 820 S 1500 860 1700 820"/>
+          <path class="ip-wave ip-wave--2" d="M-100 870 C 100 830 300 910 500 870 S 900 830 1100 870 S 1500 910 1700 870"/>
+          <path class="ip-wave" d="M-100 920 C 100 880 300 960 500 920 S 900 880 1100 920 S 1500 960 1700 920"/>
         </g>
       </svg>
     </div>
-    <!-- Livello 2 — bersaglio + pin (medio) -->
-    <div class="ip-layer" data-depth="0.4">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- livello medio: il mirino del drone -->
+    <div class="ip-layer" data-depth="0.45">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
         <g class="ip-stroke" stroke-width="1.6">
-          <!-- bersaglio -->
-          <g transform="translate(1210 230)">
-            <circle class="ip-draw" r="96"/>
-            <circle class="ip-draw" r="62"/>
-            <circle class="ip-draw" r="28"/>
-            <circle r="4" fill="#FF6B00" stroke="none"/>
-            <path class="ip-draw" d="M-130 0 H-104 M104 0 H130 M0 -130 V-104 M0 104 V130"/>
-          </g>
-          <!-- pin di localizzazione, tratto continuo -->
-          <g transform="translate(1040 610)" class="ip-float">
-            <path class="ip-draw" d="M0 70 C-18 46 -52 10 -52 -22 C-52 -52 -28 -74 0 -74 C28 -74 52 -52 52 -22 C52 10 18 46 0 70 Z M0 -40 C-11 -40 -19 -32 -19 -22 C-19 -11 -11 -3 0 -3 C11 -3 19 -11 19 -22 C19 -32 11 -40 0 -40"/>
-            <path class="ip-draw" d="M-46 92 C-20 100 20 100 46 92" stroke-dasharray="4 6"/>
+          <g transform="translate(1180 330)">
+            <circle class="ip-draw" r="110"/>
+            <circle class="ip-draw ip-spin" r="74" stroke-dasharray="6 10"/>
+            <circle class="ip-draw" r="6"/>
+            <path class="ip-draw" d="M-150 0 H-120 M120 0 H150 M0 -150 V-120 M0 120 V150"/>
           </g>
         </g>
       </svg>
     </div>
-    <!-- Livello 3 — freccia + groviglio che diventa linea dritta (veloce) -->
-    <div class="ip-layer" data-depth="0.75">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <!-- livello vicino: segni sparsi -->
+    <div class="ip-layer" data-depth="0.8">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
         <g class="ip-stroke" stroke-width="1.8">
-          <!-- groviglio → linea dritta -->
-          <path class="ip-draw" d="M760 830 C800 770 880 780 860 830 C840 880 760 870 790 810 C820 750 920 760 912 820 C904 880 810 868 842 812 C876 754 970 782 960 832 C952 872 900 860 930 830 C970 792 1020 840 1060 840 L1500 840"/>
-          <path class="ip-draw" d="M1330 826 L1356 840 L1330 854"/>
-          <!-- freccia direzionale -->
-          <g transform="translate(1290 470) rotate(-28)">
-            <path class="ip-draw" d="M-150 0 C-100 -6 -40 6 40 0"/>
-            <path class="ip-draw" d="M14 -20 L42 0 L14 20"/>
-          </g>
-          <!-- segni -->
           <path class="ip-draw" d="M842 172 l16 16 M858 172 l-16 16"/>
-          <path class="ip-draw" d="M1370 650 l12 12 M1382 650 l-12 12"/>
-          <circle cx="980" cy="330" r="5"/>
-          <circle cx="1390" cy="120" r="3" fill="#FF6B00" stroke="none"/>
+          <path class="ip-draw" d="M1420 640 l12 12 M1432 640 l-12 12"/>
+          <path class="ip-draw" d="M980 560 L1004 574 L980 588"/>
         </g>
       </svg>
     </div>
   </div>
-
   <div class="ip-wrap" style="width:100%">
     <div class="ip-hero__content">
-      <span class="ip-eyebrow">Consulenza · Strategia · Produzioni immersive</span>
-      <h1>Trasformo spazi e strutture in destinazioni <span class="ip-accent">riconoscibili.</span></h1>
-      <p class="ip-lead">Riprese aeree con drone 4K, Virtual Tour 3D e direzione strategica per chi vende immobili o ospitalità in Salento. Zero fumo, solo risultati misurabili.</p>
+      <span class="ip-eyebrow">Alessandro “Pici” Piccione · Nardò, Salento</span>
+      <h1>Racconto il Salento <span class="ip-accent">di chi accoglie.</span></h1>
+      <p class="ip-lead">Hotel e masserie, case in vendita, squadre e associazioni. Li faccio vedere come meritano: dall'alto con il drone, da dentro con il virtual tour, ogni giorno sui social. Senza noia.</p>
       <div class="ip-btns">
-        <a class="ip-btn" href="/real-estate/">Per Agenzie Immobiliari <span class="ip-arrow">→</span></a>
-        <a class="ip-btn" href="/hotellerie/">Per Hotel &amp; Masserie <span class="ip-arrow">→</span></a>
+        <a class="ip-btn" href="/scrivimi/">Scrivimi <span class="ip-arrow">→</span></a>
+        <a class="ip-btn ip-btn--ghost" href="#lavori">Guarda dall'alto <span class="ip-arrow">↓</span></a>
       </div>
     </div>
   </div>
   <div class="ip-hero__scroll">Scorri</div>
 </section>
 
-<!-- ===================== PAROLE CHIAVE ===================== -->
+<!-- ===================== FASCIA PAROLE ===================== -->
 <div class="ip-marquee" aria-hidden="true">
   <div class="ip-marquee__track">
-    <span>Strategia</span><span>Posizionamento</span><span>Direzione</span><span>Risultato</span><span>Territorio</span><span>Concreto</span><span>Movimento</span><span>Eccellenza</span><span>Controllo</span>
-    <span>Strategia</span><span>Posizionamento</span><span>Direzione</span><span>Risultato</span><span>Territorio</span><span>Concreto</span><span>Movimento</span><span>Eccellenza</span><span>Controllo</span>
+    <span>Dall'alto</span><span>Entra pure</span><span>Prima e dopo</span><span>Ospiti</span><span>Casa</span><span>Racconto</span><span>Concreto</span><span>Senza noia</span>
+    <span>Dall'alto</span><span>Entra pure</span><span>Prima e dopo</span><span>Ospiti</span><span>Casa</span><span>Racconto</span><span>Concreto</span><span>Senza noia</span>
   </div>
 </div>
 
-<!-- ===================== IL BIVIO STRATEGICO ===================== -->
+<!-- ===================== PER CHI LAVORO ===================== -->
 <section class="ip-section">
+  <span class="ip-ghost" aria-hidden="true" data-ip-px="y:0.3">03</span>
   <div class="ip-wrap">
     <div class="ip-head" data-ip-reveal>
       <div>
-        <span class="ip-eyebrow">Il bivio strategico</span>
-        <h2>Due mercati.<br><span class="ip-outline">Una direzione.</span></h2>
+        <span class="ip-eyebrow">Per chi lavoro</span>
+        <h2>Tre mondi.<br><span class="ip-outline">Un modo di raccontarli.</span></h2>
       </div>
-      <p class="ip-lead">Vendere una villa e riempire una masseria sono due partite diverse. Scegli la tua: strumenti, tempi e obiettivi cambiano.</p>
+      <p class="ip-lead">Cambiano gli strumenti, non il metodo: prima capisco dove vuoi arrivare, poi decido cosa inquadrare.</p>
     </div>
-    <div class="ip-grid-2">
-      <a class="ip-card" href="/real-estate/" data-ip-reveal>
+    <div class="ip-grid-3">
+      <a class="ip-card" href="/cosa-faccio/#hotellerie" data-ip-reveal>
+        <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><circle cx="36" cy="28" r="11"/><path d="M36 8 V12 M36 44 V48 M16 28 H20 M52 28 H56 M22 14 l3 3 M47 39 l3 3 M50 14 l-3 3 M25 39 l-3 3"/><path d="M6 56 C14 50 22 50 30 56 C38 62 46 62 54 56 C58 53 62 52 66 53"/><path d="M6 64 C14 58 22 58 30 64 C38 70 46 70 54 64"/></g></svg>
         <div>
-          <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><path d="M8 36 L36 12 L64 36"/><path d="M16 30 V62 H56 V30"/><path d="M30 62 V46 H42 V62"/><path d="M50 8 C44 8 40 12 40 17 C40 24 50 32 50 32 C50 32 60 24 60 17 C60 12 56 8 50 8 Z"/><circle cx="50" cy="17" r="3"/></g></svg>
+          <span class="ip-card__num">01 — Hotel, masserie, B&amp;B</span>
+          <h3>Hotellerie</h3>
+          <p>Fai vedere la struttura prima che l'ospite arrivi. Più richieste dirette, meno dipendenza dai portali.</p>
         </div>
-        <div>
-          <span class="ip-card__num">01 — Agenzie immobiliari</span>
-          <h3>Real Estate</h3>
-          <p>Per agenzie che vogliono vendere immobili di pregio più in fretta e conquistare nuovi mandati in esclusiva.</p>
-          <span class="ip-card__cta">Scopri il pacchetto Vendita Veloce <span>→</span></span>
-        </div>
+        <span class="ip-card__cta">Drone, tour, esperienze <span>→</span></span>
       </a>
-      <a class="ip-card" href="/hotellerie/" data-ip-reveal>
+      <a class="ip-card" href="/cosa-faccio/#immobiliare" data-ip-reveal>
+        <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><path d="M8 36 L36 12 L64 36"/><path d="M16 30 V62 H56 V30"/><path d="M30 62 V46 H42 V62"/></g></svg>
         <div>
-          <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><circle cx="36" cy="28" r="11"/><path d="M36 8 V12 M36 44 V48 M16 28 H20 M52 28 H56 M22 14 l3 3 M47 39 l3 3 M50 14 l-3 3 M25 39 l-3 3"/><path d="M6 56 C14 50 22 50 30 56 C38 62 46 62 54 56 C58 53 62 52 66 53"/><path d="M6 64 C14 58 22 58 30 64 C38 70 46 70 54 64"/></g></svg>
+          <span class="ip-card__num">02 — Agenzie immobiliari</span>
+          <h3>Immobiliare</h3>
+          <p>Una casa vista dall'alto e da dentro si capisce prima. E si distingue dalle altre cento in vetrina.</p>
         </div>
+        <span class="ip-card__cta">Drone e virtual tour <span>→</span></span>
+      </a>
+      <a class="ip-card" href="/cosa-faccio/#sport-cultura" data-ip-reveal>
+        <svg class="ip-card__icon" viewBox="0 0 72 72" aria-hidden="true"><g class="ip-stroke"><circle cx="36" cy="36" r="26"/><path d="M10 36 H62 M36 10 C26 20 26 52 36 62 M36 10 C46 20 46 52 36 62"/></g></svg>
         <div>
-          <span class="ip-card__num">02 — Hotel, masserie, B&amp;B</span>
-          <h3>Hotellerie &amp; Territorio</h3>
-          <p>Per masserie, hotel e B&amp;B che vogliono disintermediare e offrire esperienze reali sul territorio.</p>
-          <span class="ip-card__cta">Scopri i 2 livelli di intervento <span>→</span></span>
+          <span class="ip-card__num">03 — Associazioni sportive e culturali</span>
+          <h3>Sport e cultura</h3>
+          <p>Più persone agli eventi, più iscritti, un feed che non annoia. Comunicazione che si vede in campo e in piazza.</p>
         </div>
+        <span class="ip-card__cta">Social ed eventi <span>→</span></span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ===================== PORTFOLIO / PROVE CONCRETE ===================== -->
-<section class="ip-section ip-section--line">
+<!-- ===================== MANIFESTO (righe in movimento) ===================== -->
+<section class="ip-manifesto" aria-label="Se il tuo brand è noioso, la colpa non è dell'algoritmo.">
+  <div class="ip-wrap" aria-hidden="true">
+    <span class="ip-manifesto__line" data-ip-px="x:0.18">Se il tuo brand</span>
+    <span class="ip-manifesto__line ip-manifesto__line--r ip-accent" data-ip-px="x:-0.22">è noioso,</span>
+    <span class="ip-manifesto__line" data-ip-px="x:0.12">la colpa non è</span>
+    <span class="ip-manifesto__line ip-manifesto__line--r ip-manifesto__line--o" data-ip-px="x:-0.16">dell'algoritmo.</span>
+  </div>
+  <div class="ip-wrap">
+    <div class="ip-manifesto__foot">
+      <p class="ip-lead" style="margin:0">Salvo i feed dalla noia. Con storie vere, girate qui.</p>
+      <a class="ip-link" href="/cosa-faccio/">Cosa faccio →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LAVORI ===================== -->
+<section class="ip-section" id="lavori">
   <div class="ip-wrap">
     <div class="ip-head" data-ip-reveal>
       <div>
-        <span class="ip-eyebrow">Prove concrete</span>
-        <h2>Guarda prima.<br>Decidi dopo.</h2>
+        <span class="ip-eyebrow">Dall'alto · Entra pure</span>
+        <h2>Guarda prima.<br><span class="ip-outline">Poi scrivimi.</span></h2>
       </div>
-      <p class="ip-lead">Riprese aeree, video e spazi navigabili girati sul territorio. Niente promesse: lavori da vedere.</p>
+      <p class="ip-lead">Video con il drone e virtual tour girati in Salento.</p>
     </div>
-
     <div class="ip-portfolio">
-      <!-- VIDEO 1 — sostituisci il placeholder con l'iframe YouTube/Vimeo:
+      <!-- VIDEO 1 — sostituisci il segnaposto (tutto il div .ip-embed__ph) con l'iframe YouTube/Vimeo:
            <iframe src="https://www.youtube.com/embed/ID_VIDEO" title="Titolo video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> -->
       <div class="ip-item" data-ip-reveal>
         <div class="ip-embed">
-          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><path d="M21 17 L35 26 L21 35 Z"/></g></svg>Video 01 — incolla qui l'embed</div>
+          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><path d="M21 17 L35 26 L21 35 Z"/></g></svg><b>In arrivo</b>Gennaio</div>
         </div>
-        <div class="ip-item__meta"><span class="ip-item__title">Titolo progetto</span><span class="ip-item__tag">Real Estate</span></div>
+        <div class="ip-item__meta"><span class="ip-item__title">Titolo progetto</span><span class="ip-item__tag">Hotellerie</span></div>
       </div>
       <!-- VIDEO 2 -->
       <div class="ip-item" data-ip-reveal>
         <div class="ip-embed">
-          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><path d="M21 17 L35 26 L21 35 Z"/></g></svg>Video 02 — incolla qui l'embed</div>
+          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><path d="M21 17 L35 26 L21 35 Z"/></g></svg><b>In arrivo</b>Gennaio</div>
         </div>
-        <div class="ip-item__meta"><span class="ip-item__title">Titolo progetto</span><span class="ip-item__tag">Hotellerie</span></div>
+        <div class="ip-item__meta"><span class="ip-item__title">Titolo progetto</span><span class="ip-item__tag">Immobiliare</span></div>
       </div>
       <!-- VIDEO 3 -->
       <div class="ip-item" data-ip-reveal>
         <div class="ip-embed">
-          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><path d="M21 17 L35 26 L21 35 Z"/></g></svg>Video 03 — incolla qui l'embed</div>
+          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><path d="M21 17 L35 26 L21 35 Z"/></g></svg><b>In arrivo</b>Gennaio</div>
         </div>
-        <div class="ip-item__meta"><span class="ip-item__title">Titolo progetto</span><span class="ip-item__tag">Territorio</span></div>
+        <div class="ip-item__meta"><span class="ip-item__title">Titolo progetto</span><span class="ip-item__tag">Sport e cultura</span></div>
       </div>
-      <!-- VIRTUAL TOUR 3D — sostituisci il placeholder con l'iframe Kuula:
-           <iframe src="https://kuula.co/share/collection/ID_TOUR?logo=0&info=0&fs=1&vr=1&thumbs=1" title="Virtual Tour 3D" loading="lazy" allow="xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe> -->
+      <!-- VIRTUAL TOUR — sostituisci il segnaposto con l'iframe Kuula:
+           <iframe src="https://kuula.co/share/collection/ID?logo=0&info=0&fs=1&vr=1" title="Virtual tour" loading="lazy" allow="xr-spatial-tracking; gyroscope; accelerometer" allowfullscreen></iframe> -->
       <div class="ip-item ip-item--tour" data-ip-reveal>
         <div class="ip-embed ip-embed--tour">
-          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><ellipse cx="26" cy="26" rx="24" ry="10"/><ellipse cx="26" cy="26" rx="10" ry="24"/><circle cx="26" cy="26" r="3"/></g></svg>Virtual Tour 3D — incolla qui l'iframe Kuula</div>
+          <div class="ip-embed__ph"><svg viewBox="0 0 52 52" aria-hidden="true"><g class="ip-stroke"><circle cx="26" cy="26" r="24"/><ellipse cx="26" cy="26" rx="24" ry="9"/><path d="M26 2 V50"/></g></svg><b>Entra pure</b>Virtual tour in arrivo</div>
         </div>
-        <div class="ip-item__meta"><span class="ip-item__title">Entra e muoviti nello spazio</span><span class="ip-item__tag">Virtual Tour 3D</span></div>
+        <div class="ip-item__meta"><span class="ip-item__title">Cammina dentro lo spazio</span><span class="ip-item__tag">Virtual tour</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== ANTEPRIMA METODO ===================== -->
+<!-- ===================== COME LAVORO ===================== -->
 <section class="ip-section ip-section--line">
+  <span class="ip-ghost" aria-hidden="true" data-ip-px="y:0.3">04</span>
   <div class="ip-wrap ip-split">
     <div data-ip-reveal>
-      <span class="ip-eyebrow">Chi sono &amp; Metodo</span>
-      <h2>Un solo interlocutore. Dalla strategia <span class="ip-accent">al volo.</span></h2>
+      <span class="ip-eyebrow">Come lavoro</span>
+      <h2>Un solo interlocutore.<br><span class="ip-accent">Dall'idea al volo.</span></h2>
     </div>
     <div data-ip-reveal>
-      <p class="ip-lead" style="margin-bottom:32px">Non sono un fornitore di riprese. Prima capisco dove vuoi arrivare, poi decido cosa inquadrare. Ogni immagine ha uno scopo commerciale preciso: far scegliere te, e non il concorrente accanto.</p>
       <ul class="ip-list">
-        <li><span class="ip-list__n">01</span><div><strong>Affidabilità verificata</strong><span>Operatore regolamentato, tempi certi, zero sorprese.</span></div></li>
-        <li><span class="ip-list__n">02</span><div><strong>Costruzione e controllo</strong><span>Dalla strategia alla ripresa sul campo, sempre con me.</span></div></li>
-        <li><span class="ip-list__n">03</span><div><strong>Serietà e precisione</strong><span>Ogni inquadratura e ogni testo lavorano per vendere.</span></div></li>
-        <li><span class="ip-list__n">04</span><div><strong>Assistenza che resta</strong><span>Strumenti pronti all'uso, non file abbandonati.</span></div></li>
+        <li><span class="ip-list__n">01</span><div><strong>Ascolto</strong><span>Capisco dove vuoi arrivare: più prenotazioni, una vendita, più iscritti.</span></div></li>
+        <li><span class="ip-list__n">02</span><div><strong>Giro</strong><span>Drone, virtual tour, riprese a terra. Sul posto ci vado io.</span></div></li>
+        <li><span class="ip-list__n">03</span><div><strong>Racconto</strong><span>Monto, scrivo, pubblico: social, sito, esperienze per gli ospiti.</span></div></li>
+        <li><span class="ip-list__n">04</span><div><strong>Resto</strong><span>Non ti lascio una cartella di file: ti lascio materiale pronto da usare.</span></div></li>
       </ul>
-      <p style="margin-top:32px"><a class="ip-link" href="/chi-sono/">Leggi il metodo completo →</a></p>
     </div>
   </div>
 </section>
 
-<!-- ===================== BANNER DI CHIUSURA ===================== -->
-<section class="ip-cta">
-  <span class="ip-cta__mark" aria-hidden="true">:IP</span>
-  <div class="ip-wrap" style="position:relative">
-    <span class="ip-eyebrow">Prossimo passo</span>
-    <h2>Smetti di essere invisibile.</h2>
-    <p>Raccontami il tuo immobile o la tua struttura. In una chiamata di 20 minuti capiamo se, e come, posso portarti un risultato concreto.</p>
-    <a class="ip-btn ip-btn--dark" href="/contatti/">Parliamone <span class="ip-arrow">→</span></a>
+<!-- ===================== CHI SONO (anteprima) ===================== -->
+<section class="ip-section ip-section--line">
+  <div class="ip-wrap ip-split">
+    <!-- FOTO — sostituisci il contenuto di .ip-portrait con: <img src="URL_FOTO" alt="Alessandro Piccione"> -->
+    <div class="ip-portrait" data-ip-px="y:0.08">
+      <div class="ip-embed__ph"><b>La tua foto</b>verticale 4:5</div>
+    </div>
+    <div class="ip-story" data-ip-reveal>
+      <span class="ip-eyebrow">Chi sono</span>
+      <p>Sono Alessandro, per tutti Pici. Vivo e lavoro a Nardò.</p>
+      <p>Dieci anni nei villaggi turistici mi hanno insegnato cosa cerca chi arriva e cosa si porta a casa chi riparte. Oggi uso quello sguardo per raccontare il Salento di chi accoglie: hotel, case, sport e cultura.</p>
+      <p>Libero, lento, naturale. Il mare come riferimento.</p>
+      <p style="margin-top:32px"><a class="ip-link" href="/chi-sono/">Chi sono →</a></p>
+    </div>
   </div>
 </section>
 
+<!-- ===================== CHIUSURA ===================== -->
+<section class="ip-cta">
+  <span class="ip-cta__mark" aria-hidden="true" data-ip-px="y:-0.2">:IP</span>
+  <div class="ip-wrap" style="position:relative">
+    <span class="ip-eyebrow">Prossimo passo</span>
+    <h2>Raccontami cosa ti serve.</h2>
+    <p>Due minuti di modulo: chi sei, cosa ti serve, per quando. Ti rispondo io, non un sistema automatico. Se non rispondo subito, c'è onda.</p>
+    <a class="ip-btn ip-btn--dark" href="/scrivimi/">Scrivimi <span class="ip-arrow">→</span></a>
+  </div>
+</section>
 </main>
+
 <!-- ===================== FOOTER ===================== -->
 <footer class="ip-footer">
   <div class="ip-wrap">
@@ -225,23 +243,24 @@
           <span class="ip-logo__mark">:IP</span>
           <span class="ip-logo__name" style="display:block">Alessandro<br>Piccione.net</span>
         </a>
-        <p class="ip-footer__claim">Trasformo realtà invisibili in brand riconoscibili.</p>
+        <p class="ip-footer__claim">Salvo i feed dalla noia.</p>
       </div>
       <div>
         <h4>Pagine</h4>
         <ul>
-          <li><a href="/real-estate/">Real Estate</a></li>
-          <li><a href="/hotellerie/">Hotellerie &amp; Esperienze</a></li>
-          <li><a href="/chi-sono/">Chi Sono &amp; Metodo</a></li>
-          <li><a href="/contatti/">Contatti</a></li>
+          <li><a href="/cosa-faccio/">Cosa faccio</a></li>
+          <li><a href="/chi-sono/">Chi sono</a></li>
+          <li><a href="/scrivimi/">Scrivimi</a></li>
+          <li><a href="#SUBSTACK" target="_blank" rel="noopener">Sestante – Diario di Bordo</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h4>Dove trovarmi</h4>
         <ul>
           <li><a href="mailto:info@alessandropiccione.net">info@alessandropiccione.net</a></li>
-          <li><a href="https://wa.me/39XXXXXXXXXX" target="_blank" rel="noopener">WhatsApp Business</a></li>
-          <li>Salento / Puglia — ovunque su progetto</li>
+          <li><a href="#INSTAGRAM" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#LINKEDIN" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>Nardò, Salento — ovunque su progetto</li>
         </ul>
       </div>
     </div>
@@ -251,5 +270,4 @@
     </div>
   </div>
 </footer>
-
 </div>
