@@ -42,3 +42,14 @@ for src, (dst, title) in PAGES.items():
 </body></html>'''
     (repo / 'anteprima' / dst).write_text(html)
     print('ok', dst)
+
+
+# ---- file pronti da incollare in WordPress: blocco della pagina + JS in fondo ----
+OUT = wp / 'da-incollare'
+OUT.mkdir(exist_ok=True)
+NAMES = {'01-homepage.html': '1-home.html', '02-cosa-faccio.html': '2-cosa-faccio.html',
+         '03-chi-sono.html': '3-chi-sono.html', '04-scrivimi.html': '4-scrivimi.html'}
+for src, dst in NAMES.items():
+    body = (wp / src).read_text().rstrip()
+    (OUT / dst).write_text(body + '\n\n<!-- JS del sito: non toccare -->\n<script>\n' + js.strip() + '\n</script>\n')
+    print('ok da-incollare/' + dst)

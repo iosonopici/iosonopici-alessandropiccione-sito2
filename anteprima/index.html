@@ -288,7 +288,8 @@
 .ip .ip-footer__bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid var(--ip-line);font-size:12px;color:var(--ip-muted);letter-spacing:.06em}
 
 /* ---------- REVEAL ALLO SCROLL ---------- */
-.ip [data-ip-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ip-ease),transform .9s var(--ip-ease)}
+/* nascosti solo se il JS è attivo: senza JS il testo resta sempre visibile */
+.ip.ip-js [data-ip-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ip-ease),transform .9s var(--ip-ease)}
 .ip [data-ip-reveal].is-in{opacity:1;transform:none}
 .ip.ip-noanim [data-ip-reveal]{opacity:1;transform:none}
 
@@ -730,6 +731,10 @@
   ready(function () {
     var root = document.querySelector('.ip');
     if (!root) return;
+    // se il codice è caricato due volte (globale + nella pagina) parte una volta sola
+    if (window.__ipInit) return;
+    window.__ipInit = true;
+    root.classList.add('ip-js');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- NAVBAR ---------- */

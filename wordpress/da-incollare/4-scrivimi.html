@@ -1,0 +1,271 @@
+<!-- alessandropiccione.net — SCRIVIMI (v2, dicembre 2026)
+     Incolla in un blocco "HTML personalizzato". Richiede 00-ip-global.css e 00-ip-global.js.
+     Il modulo è Contact Form 7: le istruzioni sono in 04-scrivimi-cf7.txt.
+     Sostituisci lo shortcode di esempio qui sotto con quello vero del tuo modulo. -->
+<div class="ip">
+
+<!-- ===================== MENU ===================== -->
+<header class="ip-nav">
+  <div class="ip-wrap ip-nav__in">
+    <a class="ip-logo" href="/" aria-label="Alessandro Piccione — Home">
+      <span class="ip-logo__mark">:IP</span>
+      <span class="ip-logo__name">Alessandro<br>Piccione.net</span>
+    </a>
+    <button class="ip-burger" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="ip-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="ip-menu" id="ip-menu">
+      <li><a href="/cosa-faccio/">Cosa faccio</a></li>
+      <li><a href="/chi-sono/">Chi sono</a></li>
+      <li><a class="ip-btn" href="/scrivimi/" aria-current="page">Scrivimi</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- ===================== TITOLO ===================== -->
+<section class="ip-pagehero">
+  <span class="ip-pagehero__mark" aria-hidden="true" data-ip-px="y:-0.2">:IP</span>
+  <div class="ip-wrap" style="position:relative">
+    <span class="ip-eyebrow">Scrivimi</span>
+    <h1>Raccontami cosa<br><span class="ip-accent">ti serve.</span></h1>
+    <p class="ip-lead">Due minuti di modulo. Più mi racconti, più la prima risposta è concreta.</p>
+  </div>
+</section>
+
+<!-- ===================== MODULO ===================== -->
+<section class="ip-section ip-section--tight">
+  <div class="ip-wrap ip-contact">
+    <!-- COLONNA SINISTRA — COSA SUCCEDE DOPO -->
+    <div class="ip-contact__side" data-ip-reveal>
+      <span class="ip-eyebrow">Cosa succede dopo</span>
+      <ul class="ip-list">
+        <li><span class="ip-list__n">01</span><div><strong>Leggo io</strong><span>La tua richiesta arriva a me, non a un sistema automatico.</span></div></li>
+        <li><span class="ip-list__n">02</span><div><strong>Ti rispondo</strong><span>Con una prima idea, o con le domande che mi servono per fartela.</span></div></li>
+        <li><span class="ip-list__n">03</span><div><strong>Ci vediamo</strong><span>Se ha senso lavorare insieme, ci sentiamo o vengo a vedere il posto.</span></div></li>
+      </ul>
+      <div class="ip-channel" style="margin-top:28px">
+        <div class="ip-channel__label">Preferisci la mail?</div>
+        <div class="ip-channel__value"><a href="mailto:iosonopici@gmail.com">iosonopici@gmail.com</a></div>
+      </div>
+      <div class="ip-channel">
+        <div class="ip-channel__label">Dove</div>
+        <div class="ip-channel__value">Nardò, Salento — ovunque!</div>
+        <p class="ip-small" style="margin:6px 0 0">Se non rispondo subito, c'è onda.</p>
+      </div>
+    </div>
+
+    <!-- COLONNA DESTRA — MODULO CONTACT FORM 7 -->
+    <div class="ip-form ip-form--cf7" data-ip-reveal>
+      <h2>Il modulo</h2>
+      <p class="ip-small" style="margin:0">I campi con * sono obbligatori.</p>
+      [contact-form-7 id="INSERISCI-ID" title="Scrivimi"]
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="ip-footer">
+  <div class="ip-wrap">
+    <div class="ip-footer__grid">
+      <div>
+        <a class="ip-logo" href="/" aria-label="Alessandro Piccione — Home">
+          <span class="ip-logo__mark">:IP</span>
+          <span class="ip-logo__name" style="display:block">Alessandro<br>Piccione.net</span>
+        </a>
+        <p class="ip-footer__claim">Salvo i feed dalla noia.</p>
+      </div>
+      <div>
+        <h4>Pagine</h4>
+        <ul>
+          <li><a href="/cosa-faccio/">Cosa faccio</a></li>
+          <li><a href="/chi-sono/">Chi sono</a></li>
+          <li><a href="/scrivimi/">Scrivimi</a></li>
+          <li><a href="#SUBSTACK" target="_blank" rel="noopener">Sestante – Diario di Bordo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Dove trovarmi</h4>
+        <ul>
+          <li><a href="mailto:iosonopici@gmail.com">iosonopici@gmail.com</a></li>
+          <li><a href="#INSTAGRAM" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#LINKEDIN" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>Nardò, Salento — ovunque!</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ip-footer__bottom">
+      <span>© <span data-ip-year>2026</span> Alessandro Piccione · P.IVA 05454590752</span>
+      <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/cookie-policy/">Cookie Policy</a></span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<!-- JS del sito: non toccare -->
+<script>
+/* =========================================================
+   ALESSANDROPICCIONE.NET — JS GLOBALE (leggero, senza librerie)
+   - navbar: stato "scrolled" + menu mobile
+   - hero: parallax al movimento del mouse e allo scroll
+   - reveal allo scroll
+   - parallasse allo scroll su [data-ip-px] (anche da telefono)
+   - form contatti: invio via email (mailto) o WhatsApp
+   ========================================================= */
+(function () {
+  'use strict';
+  var ready = function (fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  };
+
+  ready(function () {
+    var root = document.querySelector('.ip');
+    if (!root) return;
+    // se il codice è caricato due volte (globale + nella pagina) parte una volta sola
+    if (window.__ipInit) return;
+    window.__ipInit = true;
+    root.classList.add('ip-js');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- NAVBAR ---------- */
+    var nav = root.querySelector('.ip-nav');
+    if (nav) {
+      var onScrollNav = function () { nav.classList.toggle('is-scrolled', window.scrollY > 8); };
+      onScrollNav();
+      window.addEventListener('scroll', onScrollNav, { passive: true });
+      var burger = nav.querySelector('.ip-burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+    }
+
+    /* ---------- HERO PARALLAX ---------- */
+    var hero = root.querySelector('.ip-hero');
+    if (hero) {
+      // lunghezza reale dei tracciati per l'animazione "disegno a mano"
+      hero.querySelectorAll('.ip-draw').forEach(function (p, i) {
+        if (p.getTotalLength) {
+          var len = Math.ceil(p.getTotalLength());
+          p.style.setProperty('--len', len);
+          p.style.animationDelay = (0.15 * i) + 's';
+        }
+      });
+
+      var layers = hero.querySelectorAll('.ip-layer');
+      if (!reduced && layers.length) {
+        var mx = 0, my = 0, cx = 0, cy = 0, sy = 0, ticking = false;
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          mx = (e.clientX - r.left) / r.width - 0.5;   // -0.5 → 0.5
+          my = (e.clientY - r.top) / r.height - 0.5;
+          request();
+        });
+        hero.addEventListener('pointerleave', function () { mx = 0; my = 0; request(); });
+        window.addEventListener('scroll', function () { sy = window.scrollY; request(); }, { passive: true });
+
+        var request = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        var update = function () {
+          ticking = false;
+          cx += (mx - cx) * 0.12;
+          cy += (my - cy) * 0.12;
+          layers.forEach(function (l) {
+            var d = parseFloat(l.getAttribute('data-depth')) || 0.2;
+            var x = -cx * 80 * d;
+            var y = -cy * 60 * d + sy * d * 0.5;
+            l.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+          });
+          if (Math.abs(mx - cx) > 0.001 || Math.abs(my - cy) > 0.001) request();
+        };
+      }
+    }
+
+
+    /* ---------- PARALLASSE ALLO SCROLL ----------
+       Qualsiasi elemento con data-ip-px="y:0.2" o "x:-0.3" si sposta
+       mentre la pagina scorre. Funziona anche su telefono (non serve il mouse).
+       Valori positivi: verso l'alto / verso sinistra. 0.1–0.4 = leggero. */
+    var pxEls = root.querySelectorAll('[data-ip-px]');
+    if (!reduced && pxEls.length) {
+      var items = [];
+      pxEls.forEach(function (el) {
+        var v = (el.getAttribute('data-ip-px') || 'y:0.2').split(':');
+        items.push({ el: el, axis: v[0] === 'x' ? 'x' : 'y', k: parseFloat(v[1]) || 0.2 });
+      });
+      var pxTick = false;
+      var pxUpdate = function () {
+        pxTick = false;
+        var vh = window.innerHeight;
+        var soft = window.innerWidth < 860 ? 0.6 : 1;
+        items.forEach(function (it) {
+          var r = it.el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          var f = it.axis === 'x' && soft < 1 ? 0.4 : soft; // su telefono le righe orizzontali si muovono meno
+          var d = (r.top + r.height / 2 - vh / 2) * it.k * f;
+          it.el.style.transform = it.axis === 'x'
+            ? 'translate3d(' + d.toFixed(1) + 'px,0,0)'
+            : 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+        });
+      };
+      var pxReq = function () { if (!pxTick) { pxTick = true; requestAnimationFrame(pxUpdate); } };
+      window.addEventListener('scroll', pxReq, { passive: true });
+      window.addEventListener('resize', pxReq);
+      pxUpdate();
+    }
+
+    /* ---------- REVEAL ---------- */
+    var rev = root.querySelectorAll('[data-ip-reveal]');
+    if (reduced || !('IntersectionObserver' in window)) {
+      root.classList.add('ip-noanim');
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      rev.forEach(function (el) { io.observe(el); });
+    }
+
+    /* ---------- FORM CONTATTI ----------
+       Nessun plugin necessario: il form compone una mail precompilata
+       (oppure un messaggio WhatsApp se si clicca "Invia su WhatsApp").
+       Se in futuro usi un plugin (Contact Form 7, WPForms, Fluent Forms)
+       sostituisci il <form> con lo shortcode: gli stili .ip-field restano validi. */
+    var form = root.querySelector('#ip-contact-form');
+    if (form) {
+      var build = function () {
+        var f = new FormData(form);
+        return 'Nome: ' + (f.get('nome') || '') +
+          '\nAgenzia / Struttura / Azienda: ' + (f.get('azienda') || '') +
+          '\nAmbito: ' + (f.get('ambito') || '') +
+          '\nTelefono / WhatsApp: ' + (f.get('telefono') || '') +
+          '\n\n' + (f.get('messaggio') || '');
+      };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        var to = form.getAttribute('data-email');
+        var subj = 'Richiesta dal sito — ' + (new FormData(form).get('ambito') || 'Contatto');
+        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(build());
+        form.classList.add('is-sent');
+      });
+      var wa = form.querySelector('[data-ip-wa]');
+      if (wa) {
+        wa.addEventListener('click', function () {
+          if (!form.reportValidity()) return;
+          var num = form.getAttribute('data-whatsapp');
+          window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(build()), '_blank', 'noopener');
+          form.classList.add('is-sent');
+        });
+      }
+    }
+
+    /* anno nel footer */
+    root.querySelectorAll('[data-ip-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  });
+})();
+</script>

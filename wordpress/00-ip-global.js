@@ -16,6 +16,10 @@
   ready(function () {
     var root = document.querySelector('.ip');
     if (!root) return;
+    // se il codice è caricato due volte (globale + nella pagina) parte una volta sola
+    if (window.__ipInit) return;
+    window.__ipInit = true;
+    root.classList.add('ip-js');
     var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- NAVBAR ---------- */
