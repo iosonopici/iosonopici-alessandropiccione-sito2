@@ -433,3 +433,7 @@
 .ip .ip-todo{display:block;border:1px dashed var(--ip-orange);padding:12px 14px;color:var(--ip-orange)!important;font-size:15px!important;font-weight:600!important;line-height:1.5!important}
 .ip .ip-todo::before{content:"DA SCRIVERE — ";font-weight:800;letter-spacing:.08em}
 @media (max-width:860px){.ip .ip-pillars--3{grid-template-columns:1fr}.ip .ip-substack{grid-template-columns:1fr}}
+
+/* foto ritratto più piccola (home e Chi sono) */
+.ip .ip-portrait{width:100%;max-width:300px;justify-self:start;margin-left:14px}
+@media (max-width:860px){.ip .ip-portrait{max-width:200px}}
