@@ -14,6 +14,7 @@ PAGES = {  # blocco WordPress -> (file anteprima, titolo)
     '02-cosa-faccio.html': ('cosa-faccio.html', 'Cosa faccio — Alessandro Piccione'),
     '03-chi-sono.html': ('chi-sono.html', 'Chi sono — Alessandro Piccione'),
     '04-scrivimi.html': ('scrivimi.html', 'Scrivimi — Alessandro Piccione'),
+    '05-link.html': ('link.html', 'IoSonoPici — Link'),
 }
 CF7 = {'04-scrivimi.html': '04-scrivimi-cf7.txt'}  # pagine con un modulo Contact Form 7
 for src, (dst, title) in PAGES.items():
@@ -49,7 +50,8 @@ for src, (dst, title) in PAGES.items():
 OUT = wp / 'da-incollare'
 OUT.mkdir(exist_ok=True)
 NAMES = {'01-homepage.html': '1-home.html', '02-cosa-faccio.html': '2-cosa-faccio.html',
-         '03-chi-sono.html': '3-chi-sono.html', '04-scrivimi.html': '4-scrivimi.html'}
+         '03-chi-sono.html': '3-chi-sono.html', '04-scrivimi.html': '4-scrivimi.html',
+         '05-link.html': '5-link.html'}
 for src, dst in NAMES.items():
     body = (wp / src).read_text().rstrip()
     (OUT / dst).write_text(body + '\n\n<!-- JS del sito: non toccare -->\n<script>\n' + js.strip() + '\n</script>\n')

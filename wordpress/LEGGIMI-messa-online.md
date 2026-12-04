@@ -9,6 +9,7 @@
 | `da-incollare/2-cosa-faccio.html` | Pagina **Cosa faccio** (indirizzo `cosa-faccio`) |
 | `da-incollare/3-chi-sono.html` | Pagina **Chi sono** (indirizzo `chi-sono`) |
 | `da-incollare/4-scrivimi.html` | Pagina **Scrivimi** (indirizzo `scrivimi`) |
+| `da-incollare/5-link.html` | Pagina **Link** (indirizzo `link`), quella della bio dei social |
 | `04-scrivimi-cf7.txt` | Contact Form 7 → modulo "Scrivimi" |
 
 I file in `da-incollare/` hanno già il JS del sito in fondo: non serve altro.

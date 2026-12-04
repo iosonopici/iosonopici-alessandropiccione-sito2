@@ -448,6 +448,41 @@
 html,body{background:#111111!important}
 html,body{overflow-x:clip}
 .ip{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;box-sizing:border-box}
+
+/* ---------- PAGINA LINK (dai profili social, pensata per il telefono) ---------- */
+.ip .ip-lnk{max-width:480px;margin:0 auto;padding:32px 20px 40px;display:flex;flex-direction:column;gap:28px}
+.ip .ip-lnk__head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ip .ip-lnk__photo{width:92px;height:92px;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.08);border:2px solid var(--ip-orange);margin-bottom:8px}
+.ip .ip-lnk__name{font-family:var(--ip-font-head);font-size:34px;line-height:1;letter-spacing:.03em;margin:0}
+.ip .ip-lnk__sub{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ip-orange);margin:0}
+.ip .ip-lnk__claim{font-size:17px;color:var(--ip-grey);margin:6px 0 0}
+.ip .ip-lnk__wa{display:flex;align-items:center;gap:14px;padding:18px 20px;background:var(--ip-orange);color:var(--ip-black);border-radius:var(--ip-radius);text-decoration:none}
+.ip .ip-lnk__wa svg{width:30px;height:30px;flex:none}
+.ip .ip-lnk__wa b{display:block;font-family:var(--ip-font-head);font-weight:400;font-size:24px;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.ip .ip-lnk__wa small{display:block;font-size:13px;font-weight:600;margin-top:2px}
+.ip .ip-lnk__wa:active{transform:scale(.98)}
+.ip .ip-lnk__h{font-family:var(--ip-font-head);font-weight:400;font-size:26px;text-transform:uppercase;margin:0 0 12px;letter-spacing:.02em}
+.ip .ip-lnk__doors{display:flex;flex-direction:column;gap:10px}
+.ip .ip-door{display:flex;align-items:stretch;border:1px solid var(--ip-line);background:var(--ip-black-2)}
+.ip .ip-door__main{flex:1;display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:68px;text-decoration:none;color:var(--ip-ivory)}
+.ip .ip-door__main svg{width:34px;height:34px;flex:none}
+.ip .ip-door__main b{display:block;font-size:16px;font-weight:700;line-height:1.25}
+.ip .ip-door__main small{display:block;font-size:13px;color:var(--ip-muted);margin-top:2px}
+.ip .ip-door__wa{width:60px;flex:none;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--ip-line);color:var(--ip-orange)}
+.ip .ip-door__wa svg{width:24px;height:24px}
+.ip .ip-door:hover,.ip .ip-door:focus-within{border-color:var(--ip-orange)}
+.ip .ip-lnk__video{position:relative;aspect-ratio:9/16;max-height:72vh;margin:0 auto;width:100%;background:var(--ip-black-2);border:1px solid var(--ip-line);overflow:hidden}
+.ip .ip-lnk__video video,.ip .ip-lnk__video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ip .ip-lnk__news{display:block;padding:20px;border:2px solid var(--ip-orange);text-decoration:none;color:var(--ip-ivory)}
+.ip .ip-lnk__news b{display:block;font-family:var(--ip-font-head);font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.1}
+.ip .ip-lnk__news span{display:block;font-size:15px;color:var(--ip-grey);margin:6px 0 12px}
+.ip .ip-lnk__news em{font-style:normal;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ip-orange)}
+.ip .ip-lnk__social{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.ip .ip-lnk__social a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--ip-line);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ip-grey);text-decoration:none}
+.ip .ip-lnk__legal{text-align:center;font-size:12px;color:var(--ip-muted);margin:0}
+.ip .ip-lnk__legal a{color:inherit}
+.ip .ip-door__main svg{fill:none;stroke:var(--ip-orange);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ip .ip-lnk__video{width:72%;max-height:none}
 </style></head>
 <body>
 <!-- alessandropiccione.net — COSA FACCIO (v2, dicembre 2026)
