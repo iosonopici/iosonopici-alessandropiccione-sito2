@@ -85,6 +85,7 @@
     c.classList.remove('ip-noanim');
     // nell'anteprima il modulo è finto e i link puntano ai file: nel codice tornano quelli per WordPress
     c.querySelectorAll('[data-ip-shortcode]').forEach(function (el) { el.replaceWith(document.createTextNode(el.getAttribute('data-ip-shortcode'))); });
+    c.querySelectorAll('img[src="alessandro-piccione.jpg"]').forEach(function (i) { i.setAttribute('src', 'https://alessandropiccione.net/wp-content/uploads/2026/12/alessandro-piccione.jpg'); });
     c.querySelectorAll('a[href]').forEach(function (a) {
       var map = { 'index.html': '/', 'scrivimi.html': '/scrivimi/', 'chi-sono.html': '/chi-sono/' };
       var h = a.getAttribute('href'); if (map[h]) a.setAttribute('href', map[h]);

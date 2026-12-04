@@ -26,6 +26,7 @@ for src, (dst, title) in PAGES.items():
                       lambda m: '<div data-ip-shortcode="' + m.group(0).replace('"', '&quot;') + '">' + mock + '</div>', body)
         extra = '<script>' + _cf7mock.MOCK_JS + '</script>'
     # nell'anteprima i link interni puntano alle altre anteprime
+    body = body.replace('https://alessandropiccione.net/wp-content/uploads/2026/12/alessandro-piccione.jpg', 'alessandro-piccione.jpg')  # foto: nell'anteprima è un file accanto
     for a, b in (('href="/scrivimi/"', 'href="scrivimi.html"'), ('href="/cosa-faccio/', 'href="cosa-faccio.html'), ('href="/chi-sono/"', 'href="chi-sono.html"'), ('href="/"', 'href="index.html"')):
         body = body.replace(a, b)
     html = f'''<!DOCTYPE html>
